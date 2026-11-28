@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="Jobbtavla">
 <meta property="og:title" content="Jobbtavla – jobber for unge i Oslo">
 <meta property="og:description" content="Deltid, ekstrahjelp og sommerjobb du faktisk kan få. Nye jobber hver morgen.">
-<meta property="og:url" content="https://lljbot.github.io/ungjobb-oslo/">
-<meta property="og:image" content="https://lljbot.github.io/ungjobb-oslo/og.png">
+<meta property="og:url" content="https://lljbot.github.io/jobbtavla/">
+<meta property="og:image" content="https://lljbot.github.io/jobbtavla/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jobbtavla: deltid, ekstrahjelp og sommerjobb for unge i Oslo">
@@ -166,7 +166,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <button class="more" id="more" hidden>Vis flere jobber</button>
   <div class="finn">
    <span>Flere deltidsjobber ligger på Finn:</span>
-   <a href="https://www.finn.no/job/search?extent=3942&amp;location=1.20001.20061" rel="noopener">Se deltidsjobber i Oslo på Finn</a>
+   <a href="https://www.finn.no/job/search?extent=3942&amp;location=1.20001.20061" target="_blank" rel="noopener" data-track="finn-lenke" data-title="Finn">Se deltidsjobber i Oslo på Finn</a>
    <a href="#under18">Er du under 18?</a>
   </div>
  </div>
@@ -193,6 +193,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <script>
 {
+// Privacy-friendly visit counter (GoatCounter: no cookies, no personal data). Empty = off.
+const GC_CODE='';
+if(GC_CODE){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
+const track=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CATS=[['butikk','Butikk'],['mat','Mat og kafé'],['barn','Barn og skole'],['omsorg','Omsorg og assistent'],['kultur','Kultur og media'],['annet','Annet']];
 const TYPE={deltid:'Deltid',ekstrahjelp:'Ekstrahjelp',vikar:'Tilkallingsvikar',sommerjobb:'Sommerjobb'};
@@ -234,7 +238,7 @@ function panel(j){
   return `<p class="title-full">${esc(j.title)}</p>
    ${d.summary?`<p class="sum">${esc(d.summary)}</p>`:''}
    <dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-   <a class="apply" href="${esc(j.link)}" rel="noopener">Les hele annonsen og søk på NAV</a>
+   <a class="apply" href="${esc(j.link)}" target="_blank" rel="noopener" data-track="sok-nav" data-title="${esc(j.cat+' / '+j.type)}">Les hele annonsen og søk på NAV</a>
    <p class="note">Du søker direkte hos arbeidsgiveren via NAV. Vi ser ikke søknaden din.</p>`;
 }
 
@@ -269,9 +273,11 @@ $('fNew').addEventListener('click',()=>{f.isNew=!f.isNew;$('fNew').setAttribute(
 $('fSoon').addEventListener('click',()=>{f.soon=!f.soon;$('fSoon').setAttribute('aria-pressed',f.soon);shown=PAGE;render()});
 $('q').addEventListener('input',()=>{f.q=$('q').value.trim().toLowerCase();shown=PAGE;render()});
 $('more').addEventListener('click',()=>{shown+=PAGE;render()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-track]');if(a)track(a.dataset.track,a.dataset.title||'')});
 $('rows').addEventListener('click',e=>{
   const b=e.target.closest('button.row');if(!b)return;
   open=open===b.dataset.id?null:b.dataset.id;render();
+  if(open){const j=jobs.find(x=>x.id===open);if(j)track('apne-jobb',`${j.cat} / ${j.type}`)}
   const n=document.querySelector(`button.row[data-id="${CSS.escape(b.dataset.id)}"]`);
   if(n){n.focus({preventScroll:true});if(open)n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 });
@@ -297,7 +303,7 @@ fetch('data/under18.json').then(r=>r.json()).then(list=>{
     <h3>${esc(p.name)}</h3>
     <p class="k">${esc(p.kind)}</p>
     <p>${esc(p.howToApply)}</p>
-    ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" rel="noopener">Kilde</a>`:''}
+    ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" target="_blank" rel="noopener" data-track="under18-kilde" data-title="${esc(p.name)}">Kilde</a>`:''}
    </article>`).join('');
 }).catch(()=>{$('places').textContent='Listen kunne ikke lastes.'});
 }
