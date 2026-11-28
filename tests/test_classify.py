@@ -1,0 +1,102 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from ungjobb.classify import is_youth_fit, job_type, plain_text
+
+ADS = json.loads((Path(__file__).parent / "fixtures" / "ads.json").read_text())
+
+
+def test_part_time_shop_job_is_youth_fit_deltid():
+    ad = ADS["butikk20"]
+    assert is_youth_fit(ad)
+    assert job_type(ad) == "deltid"
+
+
+def test_dishwasher_extra_help_is_youth_fit_ekstrahjelp():
+    ad = ADS["oppvask"]
+    assert is_youth_fit(ad)
+    assert job_type(ad) == "ekstrahjelp"
+
+
+def test_nurse_is_not_youth_fit_even_with_weekend_word():
+    assert not is_youth_fit(ADS["sykepleier"])
+
+
+def test_trade_certificate_job_is_not_youth_fit():
+    assert not is_youth_fit(ADS["energimontor"])
+
+
+def test_feriejobb_is_sommerjobb():
+    assert job_type(ADS["vgsom"]) == "sommerjobb"
+
+
+def test_on_call_kindergarten_temp_is_youth_fit_vikar():
+    ad = ADS["tilkalling"]
+    assert is_youth_fit(ad)
+    assert job_type(ad) == "vikar"
+
+
+def test_vgs_alone_is_not_a_youth_signal():
+    ad = {"title": "Journalist", "description": "<p>Jobb i VGs nyhetsavdeling</p>",
+          "extent": "Heltid", "engagementtype": "Fast"}
+    assert not is_youth_fit(ad)
+
+
+def test_missing_fields_do_not_crash():
+    ad = {"title": "Ekstrahjelp", "description": None, "workLocations": []}
+    assert is_youth_fit(ad)
+    assert job_type(ad) == "ekstrahjelp"
+
+
+def test_plain_text_strips_tags_and_handles_none():
+    assert plain_text("<p>Hei <b>du</b></p>").split() == ["Hei", "du"]
+    assert plain_text(None) == ""
+
+
+@pytest.mark.parametrize("title", [
+    "Universitetslektor i norsk tegnspråk",
+    "Barnehagelærer i liten by-oase",
+    "Elverhøy skole søker kontaktlærer i 50% stilling",
+    "Researcher in Wargaming",
+    "Kokk – Helt Vilt Mathallen",
+    "Massasjeterapeuter til DaiKai",
+    "Digital Markedsfører",
+    "To universitetslektorer i akkompagnement",
+    "Vi søker dyktige møbelmontører i Oslo",
+    "Skarpt blikk? Se hit! Randstad Care søker radiolog",
+    "Fast medlem og varamedlemmer i steriliseringsnemnda",
+    "Ledig stilling som spesialetterforskar i etterforskingsavdelinga",
+    "Associate Professor in cell biology",
+    "Webredaktør - Bertel O. Steen",
+    "Product Designer Intern, Summer 2027",
+    "Tannhelsesekretær søkes til fast stilling",
+])
+def test_qualified_part_time_titles_are_not_youth_fit(title):
+    assert not is_youth_fit({"title": title, "extent": "Deltid", "description": ""})
+
+
+@pytest.mark.parametrize("title", [
+    "Barnehageassistent", "Renholder deltid.", "20% Butikkselger VIC Røa Torg",
+    "Assistent på Korsvoll AKS", "Tilkallingsvikar gaming senter",
+])
+def test_entry_level_part_time_titles_stay_youth_fit(title):
+    assert is_youth_fit({"title": title, "extent": "Deltid", "description": ""})
+
+
+def test_student_word_in_fulltime_ad_body_is_not_a_signal():
+    ad = {"title": "Senior Engineer", "extent": "Heltid", "engagementtype": "Fast",
+          "description": "<p>You will support our students and staff.</p>"}
+    assert not is_youth_fit(ad)
+    ad = {"title": "Kantor", "extent": "Heltid", "description": "<p>Stillingen er en 60 % stilling.</p>"}
+    assert not is_youth_fit(ad)
+
+
+@pytest.mark.parametrize("title", [
+    "Fastlege", "Spesialsykepleier", "Prosjektingeniør", "Seniorrådgiver", "Systemutvikler",
+    "Barnevernspedagog", "Advokatfullmektig", "Spesialpsykolog", "Software Engineer",
+    "Legespesialist i deltid", "Sykehuset søker onkolog",
+])
+def test_compound_and_english_professional_titles_are_not_youth_fit(title):
+    assert not is_youth_fit({"title": title, "extent": "Deltid", "description": ""})

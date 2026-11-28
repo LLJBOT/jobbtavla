@@ -1,0 +1,46 @@
+name: Oppdater jobber
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # every day ~05:17 (winter) / 06:17 (summer) Oslo time
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: pip install pytest && python -m pytest -q
+      - name: Fetch fresh jobs from NAV
+        run: python -m ungjobb.nav
+      - name: Refuse to publish a suspiciously empty list
+        run: |
+          python -c "import json,sys; n=len(json.load(open('site/data/jobs.json'))['jobs']); print(n,'jobs'); sys.exit(0 if n>=20 else 1)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

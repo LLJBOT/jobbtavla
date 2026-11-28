@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Oslo kommune – Jobb til unge",
+    "kind": "Sommer- og deltidsjobb via bydelen din",
+    "minAge": 15,
+    "howToApply": "Finn bydelen din på siden og søk der. De fleste bydeler har søknadsfrist i mars for sommerjobb, og noen har jobber i vinter- og vårsesongen også.",
+    "source": "https://www.oslo.kommune.no/jobb-i-oslo-kommune/jobb-til-unge/"
+  },
+  {
+    "name": "McDonald's",
+    "kind": "Restaurant / fastfood",
+    "minAge": 16,
+    "howToApply": "De fleste restaurantene ansetter fra fylte 16 år. Søk på McDonald's jobbside eller spør restauranten du vil jobbe på.",
+    "source": "https://www.mcdonalds.com/no/nb-no/kundeservice/spoersmaal-og-svar/faq-spoersmaal-og-svar0/hvor-gammel-m--man-v-re-for---jobbe-p--mcdonald-s.html"
+  },
+  {
+    "name": "Espresso House",
+    "kind": "Kaffebar – «host»-rollen",
+    "minAge": 16,
+    "howToApply": "Host-rollen er for deg mellom 16 og 18 år (barista krever 18). Se etter «Host» i annonsene deres.",
+    "source": "https://www.finn.no/457422738"
+  },
+  {
+    "name": "TusenFryd",
+    "kind": "Sesongjobb i fornøyelsespark (Vinterbro, ca. 20 min fra Oslo)",
+    "minAge": null,
+    "howToApply": "De ansetter hundrevis hver sesong, og de fleste er under 18. Intervjuene er gruppeintervjuer om vinteren/våren – sjekk aldersgrensen i annonsen.",
+    "source": "https://www.tusenfryd.no/blogg/jobbintervjuene-er-i-full-gang"
+  },
+  {
+    "name": "Deichman Grünerløkka – URÅD",
+    "kind": "Bibliotek – lag ungdomsprogram",
+    "minAge": 14,
+    "howToApply": "For deg mellom 14 og 18 år. Søknadsfrist 14. desember 2026.",
+    "source": "https://arbeidsplassen.nav.no/stillinger/stilling/d6f06bca-e55d-46ac-9b5c-daacfc083a13"
+  },
+  {
+    "name": "Burger King",
+    "kind": "Restaurant / fastfood",
+    "minAge": 16,
+    "howToApply": "Noen restauranter ansetter fra 16, men mange Oslo-annonser krever 18. Les aldersgrensen i hver annonse.",
+    "source": "https://no.jooble.org/jobb-fylt-16"
+  }
+]

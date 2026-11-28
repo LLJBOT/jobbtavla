@@ -1,0 +1,398 @@
+{
+ "butikk20": {
+  "uuid": "670fef39-7ec6-4bb2-a8ad-5acac8f6cb1c",
+  "published": "2026-11-26T09:05:05.177+01:00",
+  "expires": "2027-01-07T09:03:38.814+01:00",
+  "updated": "2026-11-26T13:35:45.934573+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": "Jernbanetorget 6, 0154 Oslo",
+    "city": "OSLO",
+    "postalCode": "0154",
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "title": "BUTIKKMEDARBEIDER 20% STILLING",
+  "description": "<p></p><h2>BUTIKKMEDARBEIDER 20% STILLING</h2><br /><ul><li><p>Olivia’s Verden er et Multibrand-univers med de lekreste Skandinaviske motemerker.</p><br /><p>Vi elsker mote! Vi har hjertet med oss hele tiden og ønsker å gjøre oss fortjent til alle våres flotte kunder. Inspirasjon og spre glede er nøkkelordene! Med mange brands og stort utvalg er alle varer nøye utvalgt til å passe inn i vårt univers.</p><br /><p>Butikken vår på Byporten er den 7. Olivia’s og det er vi superstolte over!</p><p></p><p>EGENSKAPER/BAKGRUNN:</p><br /><ul><li><br /></li><li>Du elsker, og har erfaring fra det å selge.</li><li><br /></li><li>Du synes det er gøy å gi rådgivning til andre i form av styling</li><li><br /></li><li>Du holder hodet kaldt i en butikk med mange kunder og baller i</li><li><br /></li></ul><br /><p>luften samtidig</p><br /><ul><li><br /></li><li>Du er en selvstarter med stor drive</li><li><br /></li><li>Du har stå-på-vilje og et glimt i øyet</li><li><br /></li><li>Du har et ønske om å jobbe i en multibrand-store, hvor vårt hovedfokus er å gjøre oss fortjent til våre kunder</li><li><p></p></li></ul><br /><p>ARBEIDSTID:</p><br /><p>1-2 kvelder i uken &#43; lørdager og ferier.</p><p></p><p>Har du lyst å jobbe i en av Norges beste butikker, og kjenner deg igjen i beskrivelsen over, gleder vi oss til å høre fra deg.</p><br /><p>Send en motivert søknad, CV og et bilde til eller enda bedre kom gjerne innom butikken og levere din søknad der.</p><br /><p>Merk gjerne din søknad med deltid 20%</p><p></p></li><li><br /></li></ul>",
+  "sourceurl": "https://kollegia.no/jobs/qd71pn42xhpettrqhnyj3ttbxh8jz3hn",
+  "source": "IMPORTAPI",
+  "applicationUrl": "https://kollegia.no/jobs/qd71pn42xhpettrqhnyj3ttbxh8jz3hn",
+  "applicationDue": "2027-01-07",
+  "occupationCategories": [
+   {
+    "level1": "Salg og service",
+    "level2": "Salg, butikk- og varehandel"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/occupation/0b15375e-dfdd-4047-9efb-096e0aaee7d2",
+    "name": "Butikkmedarbeider",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "112968",
+    "name": "Butikkmedarbeider",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "5223",
+    "name": "Butikkmedarbeidere",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/670fef39-7ec6-4bb2-a8ad-5acac8f6cb1c",
+  "employer": {
+   "name": "Olivia's Verden",
+   "description": "",
+   "homepage": "https://byporten.no/ledige-stillinger/"
+  },
+  "engagementtype": "Annet",
+  "extent": "Deltid",
+  "starttime": "",
+  "positioncount": "1",
+  "sector": "Privat"
+ },
+ "oppvask": {
+  "uuid": "94bf105b-73fc-4e83-ab52-ad06e0f61f16",
+  "published": "2026-11-25T23:29:13+01:00",
+  "expires": "2026-12-16T00:00:00+01:00",
+  "updated": "2026-11-26T10:35:59.336751+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": "Dronning Eufemias gate 28",
+    "city": "OSLO",
+    "postalCode": "0191",
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "title": "Dinner barcode ønsker å utvide sitt team med nye oppvaskmedarbeidere",
+  "description": "<p>Dinner Barcode søker nye oppvaskmedarbeidere til oppvaskavdelingen med oppstart snarest mulig.</p>\n<p><em>Deltid, fulltid, ekstrahjelp</em></p>\n<p>Oppvasken er uhyre viktig for vår drift. Derfor søker vi deg som arbeider effektivt og nøyaktig. Har du erfaring fra lignende arbeid er det positivt, men ikke et krav. Full opplæring vil bli gitt.</p>\n<p>Søkere må kunne kommunisere på norsk, et annet skandinavisk språk eller engelsk.</p>\n<p>Søknad og CV kan sendes til buddy&#64;dinnerbarcode.no</p>\n<p><strong>Aktuelle kandidater vurderes fortløpende.</strong></p>\n",
+  "sourceurl": "",
+  "source": "Stillingsregistrering",
+  "applicationUrl": "",
+  "applicationDue": "2026-12-16",
+  "occupationCategories": [
+   {
+    "level1": "Reiseliv og mat",
+    "level2": "Reiseliv, hotell og overnatting"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/occupation/f756fdab-7726-4c48-bfcc-94ff8810fc08",
+    "name": "Oppvasker",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "21870",
+    "name": "Oppvasker",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "9412",
+    "name": "Kjøkkenassistenter",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "Oppvasker",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/94bf105b-73fc-4e83-ab52-ad06e0f61f16",
+  "employer": {
+   "name": "Dinner Barcode As",
+   "description": "<p>Elegant kinesisk restaurant.</p>\n",
+   "homepage": "https://Www.Dinner.no"
+  },
+  "engagementtype": "Fast",
+  "extent": "Heltid",
+  "starttime": "Etter avtale",
+  "positioncount": "2",
+  "sector": "Privat"
+ },
+ "sykepleier": {
+  "uuid": "8853a3a4-8308-4862-b45f-0aa7c029d5c4",
+  "published": "2026-11-26T00:00:00+01:00",
+  "expires": "2026-12-13T00:00:00+01:00",
+  "updated": "2026-11-27T08:04:41.959823+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": "Olaf Helsets vei 6",
+    "city": "OSLO",
+    "postalCode": "0694",
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "title": "Sykepleier i hjemmetjenesten",
+  "description": "<p>Synes du det er spennende å jobbe i andres hjem med varierte arbeidsoppgaver og utfordringer hvor ingen dag er lik?  <br />Hjemmetjenesten i bydel Østensjø søker engasjerte sykepleiere som ønsker å bidra til trygge og gode tjenester med høy faglig kvalitet for brukerne. Som tjenesteansvarlig sykepleier vil du ha tett oppfølging av dine brukere og kontinuerlig evaluere tjenestebehov og tiltaksplaner. Du må evne å involvere og motivere brukere til å bruke egne ressurser. Målsettingen er at flest mulig skal mestre å bo hjemme lengst mulig, og oppleve gode dager.  <br />Vi har fokus på tverrfaglig samarbeid, og bydelen legger stor vekt på utvikling av hverdagsmestring og velferdsteknologi. Hjemmetjenesten er i stadig utvikling og er et spennende sted å jobbe for deg som liker faglige utfordringer. </p><p>Tjenesten er organisert i seks geografiske team, hvor alle har egen fagsykepleier og driftsykepleier.  <br />Hjemmetjenesten bruker kalenderplan, noe som gir mulighet til å påvirke egen turnusplan. Vi ansetter også etter grunnbemanningslæren, for å gi økt stabilitet og kvalitet i tjenesten. <br /></p><br />\n<h3>Arbeidsoppgaver</h3>Utføre praktiske helse- og      omsorgsfaglige oppgaver til bydelens brukere i henhold til gjeldende      vedtak og brukernes behov  <br />Fokus på brukernes egne ressurser og      bidra til at brukerne opplever trygghet og mestring i hverdagen  <br />Jobbe tverrfaglig sammen med aktuelle      interne og eksterne samarbeidspartnere  <br />Undervise, veilede og informere brukere,      pårørende, ansatte og studenter  <br />Bidra til et godt arbeidsmiljø <h3>Kvalifikasjoner</h3>Norsk autorisasjon som sykepleier  <br />God kjennskap til dokumentasjonsverktøyet      Gerica  <br />Erfaring fra arbeid som      sykepleier i hjemmetjenesten  <br />Ønskelig med interesse og kunnskap om      demens og palliasjon  <br />Dokumenterte norskkunnskaper i henhold      til kommunens krav (Bergenstest/B2)  <br />Politiattest er nødvendig ved oppstart  <br />Gyldig arbeids- og oppholdstillatelse  <br />Må ha førerkort klasse B <h3>Personlige egenskaper</h3>Du er faglig dyktig med stort      engasjement for brukergruppen  <br />Du jobber systematisk og selvstendig  <br />Du er brukerorientert og ser brukernes      ressurser (hverdagsmestring)  <br />Du planlegger, prioriterer og      koordinerer  <br />Du er god på kommunikasjon og samarbeid  <br />Personlig egnethet vektlegges  <br />Alle ansatte hos oss må jobbe etter Oslo      kommunes verdier - Brukerorientering, Respekt, Engasjement og Redelighet <h3>Vi tilbyr</h3>Varierte og utfordrende oppgaver  <br />Godt arbeidsmiljø med fokus på      samarbeid, pågangsmot og åpenhet  <br />En spennende, selvstendig og utfordrende      jobb med mulighet for å påvirke egen arbeidsplass  <br />Stillingene er i 100% turnus, todelt med      arbeid hver tredje helg, eller om ønskelig hver annen helg.<br />Lønn og pensjonsforhold i henhold til      Oslo kommunes regulativ<h3>Kontaktinformasjon</h3>Anne Karoline Gjerstad-Kveim, 21802180<br />\n<h3>Arbeidssted</h3>Olaf Helsets vei 6<br />\n0694 Oslo<br />\n<h3>Nøkkelinformasjon:</h3>Arbeidsgiver: Oslo kommune<br />\n<br />\nReferansenr.: 5216033818<br />\nStillingsprosent: 100%<br />\nFast<br />\nSøknadsfrist: 13.12.2026<br />\n<br />\n",
+  "sourceurl": "",
+  "source": "IMPORTAPI",
+  "applicationUrl": "https://candidate.webcruiter.com/cv?advertid=5216033818&language=nb&link_source_id=17&utm_medium=talentech_publishing&utm_source=nav",
+  "applicationDue": "2026-12-13T00:00:00",
+  "occupationCategories": [
+   {
+    "level1": "Helse og sosial",
+    "level2": "Sykepleier"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/occupation/8d3e8aaa-791b-4c75-a465-f3f827028f50",
+    "name": "Sykepleier",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "21536",
+    "name": "Sykepleier",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "2223",
+    "name": "Sykepleiere",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "Sykepleier i hjemmetjenesten",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/8853a3a4-8308-4862-b45f-0aa7c029d5c4",
+  "employer": {
+   "name": "Hjemmetjenesten team 1, Oslo kommune, Bydel Østensjø",
+   "description": "Vår visjon: Bydel Østensjø – et godt sted å bo, hele livet!<br />\n<br />\nBydel Østensjø er en frodig og grønn bydel sørøst i Oslo. Med Østensjøvannet naturreservat i midten og grense til Østmarka, gir bydelen mange muligheter for turer og friluftsliv, samtidig som veien til Oslo sentrum er kort. Innenfor bydelens ansvarsområder, skal bydelens 51 000 innbyggere tilbys fleksible tjenester i samsvar med sitt behov. Vi søker også å være en lærende organisasjon som alltid ser etter nye og smartere måter å jobbe på, med modige ledere som viser tillit til sine medarbeidere. Bli bedre kjent med bydelen her: www.bydel-ostensjo.oslo.kommune.no og www.facebook.com/bydelostensjo.<br />\n<br />\nArbeidsplassene i Oslo kommune skal preges av mangfold, og våre ansatte skal gjenspeile byens befolkning. Vi oppfordrer alle som er kvalifisert til å søke jobb hos oss uansett alder, funksjonsevne, kjønn, kjønnsidentitet, seksuell orientering, religion eller etnisk bakgrunn. Oslo kommune legger vekt på å tilrettelegge arbeidsforholdene dersom du har behov for det.<br />\n<br />\nVi gjør oppmerksom på at søkere kan føres opp på offentlig søkerliste selv om søkeren har bedt om anonymitet, men dette vil du i så tilfelle få varsel om.",
+   "homepage": "http://www.oslo.kommune.no"
+  },
+  "engagementtype": "Fast",
+  "extent": "Heltid",
+  "starttime": "",
+  "positioncount": "1",
+  "sector": "Offentlig"
+ },
+ "vgsom": {
+  "uuid": "6187bb00-6e8c-41d2-ab02-cd1e0e7f13d4",
+  "published": "2026-11-19T08:55:08+01:00",
+  "expires": "2027-01-09T02:54:44.376+01:00",
+  "updated": "2026-11-26T10:35:04.667725+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": "Akersgata 55",
+    "city": "OSLO",
+    "postalCode": "0180",
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "title": "Sosiale medier VG - Sommervikarer",
+  "description": "<h2>Vil du jobbe med sosiale medier i VG i sommer?</h2><p>VG satser på journalistikk for unge målgrupper og søker sommervikarer som forstår sosiale medier, har nyhetsteft og vet hva som skal til for å få folk til å stoppe opp i feeden.</p><p>Som journalist i VGs sosiale medier-redaksjon skal du være med på å formidle de viktigste nyhetene og største snakkisene på plattformer som<a href=\"https://www.tiktok.com/&#64;vgnett\" rel=\"nofollow\"> TikTok</a>,<a href=\"https://www.snapchat.com/&#64;tipsvgsnap\" rel=\"nofollow\"> Snapchat</a> og<a href=\"https://instagram.com/vgnett\" rel=\"nofollow\"> Instagram</a>.</p><p>Du skal identifisere de beste sakene, velge riktig format og lage journalistikk som oppleves relevant, engasjerende og troverdig for unge brukere.</p><p>Vi ser etter deg som er trygg både foran og bak kamera, og som har en formidlingsevne som engasjerer og bygger tillit hos publikum. Du må også være opptatt av å utvikle både ditt eget og andres arbeid gjennom analyse og innsikt.</p><p><strong><em>Vil du høre fra noen av dem som faktisk har vært sommervikar i VG hvordan det er, da må du se denne videoen:</em></strong></p><p>Det er en stor fordel om du har et godt blikk for trender innen formater, redigering og historiefortelling, og vet hvordan disse kan brukes journalistisk. Hos oss er kunstig intelligens og ny teknologi en naturlig del av arbeidshverdagen.</p><p>Legg ved lenker til tidligere arbeid som viser hvordan du formidler journalistikk i sosiale medier.</p><p>Spørsmål? Ta kontakt med Elise Alexandra Gulbrandsen på <a href=\"mailto:elise.alexandra.gulbrandsen&#64;vg.no\" rel=\"nofollow\">elise.alexandra.gulbrandsen&#64;vg.no</a>.</p>",
+  "sourceurl": "https://kollegia.no/jobs/qd78x9xags7616rb4rpegnhdf58jwxy1?utm_source=arbeidsplassen&utm_medium=nav&utm_campaign=ats",
+  "source": "IMPORTAPI",
+  "applicationUrl": "https://kollegia.no/jobs/qd78x9xags7616rb4rpegnhdf58jwxy1?utm_source=arbeidsplassen&utm_medium=nav&utm_campaign=ats",
+  "applicationDue": "Snarest",
+  "occupationCategories": [
+   {
+    "level1": "Kultur og kreative yrker",
+    "level2": "Journalistikk, kommunikasjon og litteratur"
+   },
+   {
+    "level1": "Salg og service",
+    "level2": "Markedsføring og reklame"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/isco/C2642",
+    "name": "Journalister",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "1916117",
+    "name": "Assistent innen markedsføring på sosiale medier",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "22521",
+    "name": "Journalist i nett - og SoMe - redaksjonen",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "2431",
+    "name": "Reklame- og markedsføringsrådgivere",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "2642",
+    "name": "Journalister",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/6187bb00-6e8c-41d2-ab02-cd1e0e7f13d4",
+  "employer": {
+   "name": "Schibsted",
+   "description": "",
+   "homepage": "https://schibsted.com"
+  },
+  "engagementtype": "Feriejobb",
+  "extent": "Heltid",
+  "starttime": "",
+  "positioncount": "1",
+  "sector": "Privat"
+ },
+ "tilkalling": {
+  "uuid": "6b95ca16-1574-4911-9306-c46c6995a1aa",
+  "published": "2026-11-25T00:00:00+01:00",
+  "expires": "2026-12-08T00:00:00+01:00",
+  "updated": "2026-11-26T13:19:14.477631+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": "Feltspatveien 15",
+    "city": "OSLO",
+    "postalCode": "1154",
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "title": "Tilkallingsvikar barnehage",
+  "description": "<p><strong>Kunne du tenke deg å jobbe som tilkallingsvikar i en hyggelig barnehage på Lambertseter?</strong></p><p>Radiohuset barnehage søker etter lekne og omsorgsfulle tilkallingsvikarer til vår hyggelige barnehage sentralt på Lambertseter.</p><p>Vi søker etter deg som ønsker å utgjøre en positiv forskjell for barna i barnehagen vår, og som har anledning til å stille på kort varsel til både kortere og lengre vikariater.<br /></p><p>Vi behandler kun elektroniske søknader.</p><p>Vitnemål og attester må legges ved i søknaden.</p><p>Presiser gjerne i søknaden hvor mye og hvilke dager du har anledning til å jobbe. </p><br />\n<h3>Arbeidsoppgaver</h3><ul><li>Daglig omsorg for barn i alderen 1-6 år.</li><li>Daglig kontakt med foresatte.</li><li>Aktiv deltagelse i daglige gjøremål og praktiske oppgaver i barnehagen.</li></ul><h3>Kvalifikasjoner</h3><ul><li>Du må ha gode norskferdigheter (minimum nivå A2 på delprøve i skriftlig fremstilling og nivå B2 på delprøve i leseforståelse, lytteforståelse og muntlig kommunikasjon). Dette må eventuelt dokumenteres/legges ved i søknaden.</li><li>Godkjent politiattest må fremlegges ved ansettelse.</li><li>Det er en fordel om du har tidligere erfaringer fra arbeid med barn.</li><li>Personlig egnethet vektlegges.</li></ul><h3>Personlige egenskaper</h3><ul><li>Du har barna i fokus.</li><li>Du er leken og omsorgsfull.</li><li>Du er glad i å være i aktivitet både ute og inne.</li><li>Du er positiv, engasjert og har godt humør.</li><li>Du er pålitelig, presis og ansvarsfull.</li><li>Du er samarbeidsvillig, raus og tolerant.</li><li>Du trives med oppgaver der du arbeider tett med dine kollegaer.</li></ul><h3>Vi tilbyr</h3><ul><li>Midlertidig deltidsansettelse/ enkeltvaktsavtale (tilkallingsvikar).</li><li>En trivelig arbeidsplass med hyggelige kollegaer.</li><li>Fine lokaler, sentralt beliggende på Lambertseter.</li><li>Stillingen lønnes som timelistevikariat/ barnehagemedarbeider i lønnstrinn 13 - 25 (utgjør kr 516 250,- til 571 000,- per år i en 100 % stilling). Lønn etter ansiennitet.</li></ul><h3>Kontaktinformasjon</h3>Maren Dyrhaug, Styrer, &#43;47 457 20 994, maren.dyrhaug&#64;bns.oslo.kommune.no<br />\n<h3>Arbeidssted</h3>Feltspatveien 15<br />\n1154 Oslo<br />\n<h3>Nøkkelinformasjon:</h3>Arbeidsgiver: Oslo kommune<br />\n<br />\nReferansenr.: 5214662776<br />\nStillingsprosent: 0%<br />\nVikariat<br />\nStartdato: 01.12.2026<br />\nSøknadsfrist: 08.12.2026<br />\n<br />\n",
+  "sourceurl": "",
+  "source": "IMPORTAPI",
+  "applicationUrl": "https://candidate.webcruiter.com/cv?advertid=5214662776&language=nb&link_source_id=17&utm_medium=talentech_publishing&utm_source=nav",
+  "applicationDue": "2026-12-08T00:00:00",
+  "occupationCategories": [
+   {
+    "level1": "Utdanning",
+    "level2": "Barnehage- og skolefritidsassistenter"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/occupation/4d27152a-a8ee-4f5a-9f93-a2fb4fb2b2e3",
+    "name": "Barnehageassistent",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "53614",
+    "name": "Barnehageassistent",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "5311",
+    "name": "Barnehage- og skolefritidsassistenter mv.",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "Tilkallingsvikar barnehage",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/6b95ca16-1574-4911-9306-c46c6995a1aa",
+  "employer": {
+   "name": "Radiohuset barnehage, Oslo kommune, Bydel Nordstrand",
+   "description": "<p><em>Bydel Nordstrand ligger sydøst i byen og har rundt 52 500 innbyggere. Bydelen ligger nær sjøen og marka og har flott utsikt over fjorden. Det er kort vei til sentrum med offentlig kommunikasjon.</em></p>\n<p>Bydel Nordstrand består av fem avdelinger. Avdelingene er Oppvekst og velferd; Tilrettelagte tjenester og psykisk helse; Helse og mestring; Organisasjon og samfunn. Bydelen arbeider aktivt for å sikre at bruker er i sentrum. Vi har etablert en unik plattform for innovasjon. Vi skal være endringsdyktige for å møte morgendagens utfordringer. Som medarbeider i bydelen vil du være en viktig brikke i dette endringsarbeidet.</p>\n<p>Arbeidsplassene i Oslo kommune skal preges av mangfold, og våre ansatte skal gjenspeile byens befolkning. Vi oppfordrer alle som er kvalifisert til å søke jobb hos oss uansett alder, funksjonsevne, kjønn, kjønnsidentitet, seksuell orientering, religion eller etnisk bakgrunn. Oslo kommune legger vekt på å tilrettelegge arbeidsforholdene dersom du har behov for det.</p>\n<p>Vi gjør oppmerksom på at søkere kan føres opp på offentlig søkerliste selv om søkeren har bedt om anonymitet, men dette vil du i så tilfelle få varsel om.\n</p>\n<p>Les mer om Bydel Nordstrand på Oslo kommunes <a href=\"http://www.bydel-nordstrand.oslo.kommune.no/\" rel=\"nofollow\">nettside</a>, samt bydelens<a href=\"https://bydelnordstrand.no/\" rel=\"nofollow\"> nettside</a>.</p>\n<div>\n<div> </div>\n</div>",
+   "homepage": "http://www.oslo.kommune.no"
+  },
+  "engagementtype": "Vikariat",
+  "extent": "Deltid",
+  "starttime": "2026-12-01",
+  "positioncount": "2",
+  "sector": "Offentlig"
+ },
+ "energimontor": {
+  "uuid": "6717d3dc-a06a-4801-95a2-d4894063bb33",
+  "published": "2026-11-26T04:41:55+01:00",
+  "expires": "2027-01-10T00:00:00+01:00",
+  "updated": "2026-11-26T10:34:47.204034+01:00",
+  "workLocations": [
+   {
+    "country": "NORGE",
+    "address": null,
+    "city": null,
+    "postalCode": null,
+    "county": "OSLO",
+    "municipal": "OSLO"
+   }
+  ],
+  "title": "Energimontør – bli med og bygg fremtidens lade- og energiinfrastruktur",
+  "description": "<section id=\"arb-aapningstekst\">\n<p>Er du energimontør og liker å være der prosjektene skjer?</p>\n<p>Vi søker en positiv og løsningsorientert energimontør som trives med varierte prosjekter, ansvar og tekniske utfordringer. Du blir del av et godt fagmiljø og jobber med moderne energi- og infrastrukturprosjekter over hele Norge.</p>\n</section>\n<section id=\"arb-serEtter\">\n<h2>Hva vi ser etter</h2>\n<ul><li>\n<p>Fagbrev som energimontør</p>\n</li><li>\n<p>Erfaring fra energi, elektro eller infrastruktur</p>\n</li><li>\n<p>Positiv og løsningsorientert</p>\n</li><li>\n<p>Selvstendig og ansvarsbevisst</p>\n</li><li>\n<p>Trives med reiseaktivitet og varierte arbeidssteder</p>\n</li><li>\n<p>Jobber strukturert og sikkert</p>\n</li><li>\n<p>Gode samarbeidsevner</p>\n</li><li>\n<p>Komfortabel med kundekontakt</p>\n</li><li>\n<p>Kan lese tegninger og arbeidsbeskrivelser</p>\n</li><li>\n<p>Dokumenterer utført arbeid på en strukturert og nøyaktig måte</p>\n</li><li>\n<p>Førerkort klasse B</p>\n</li><li>\n<p>Behersker norsk eller et skandinavisk språk</p>\n</li><li>\n<p>Opptatt av HMS, kvalitet og personlig sikkerhet</p>\n</li></ul>\n<br />\n</section>\n<section id=\"arb-arbeidsoppgaver\">\n<h2>Arbeidsoppgaver</h2>\n<p>Som energimontør blir du en viktig del av utbyggingen av fremtidens lade- og energiinfrastruktur. Du vil jobbe med etablering, installasjon og vedlikehold av ladestasjoner over hele Norge -- fra bensinstasjoner og offentlige ladeplasser til private og større kommersielle anlegg.</p>\n<p>Arbeidshverdagen er variert, og prosjektene tar deg til ulike deler av landet. Noen ganger går reisen med bil, andre ganger med fly, og stillingen innebærer derfor en del overnatting. Når du er ute på prosjekt skal du selvfølgelig bo godt -- vi ønsker at du skal kunne hente deg inn mellom arbeidsdagene.</p>\n<p>Dette er en jobb for deg som liker å være ute der ting skjer, løse tekniske utfordringer og se konkrete resultater av arbeidet ditt. Dagene kan være intensive og jobben krever innsats, men vi mener samtidig at det skal være både sosialt og trivelig å gå på jobb. Du blir en del av et lag som samarbeider tett, hjelper hverandre og er stolte av å bygge infrastrukturen Norge trenger for energiomstillingen.</p>\n</section>\n<section id=\"arb-tilbyr\">\n<h2>Vi tilbyr</h2>\n<p>Du blir en del av et inkluderende og kompetent fagmiljø med erfarne kolleger, høy trivsel og en sterk lagkultur. Her skal du både kunne utvikle deg faglig og ha det bra på jobb.</p>\n<p>Arbeidsgiver legger stor vekt på <strong>sikkerhet, personlig trygghet og helse</strong>, og jobber aktivt for en kultur der man tar vare på hverandre både på og utenfor prosjekt.</p>\n<p>Du får gode muligheter for faglig og personlig utvikling, og kan over tid vokse videre mot blant annet prosjektledelse, teamlederansvar eller andre tekniske roller.</p>\n<p>Vi tilbyr <strong>fast månedslønn, servicebil, årlig bonus og svært gode pensjonsordninger</strong>. I tillegg får du mulighet til å påvirke hvordan selskapet utvikler seg gjennom egne ideer, forbedringsforslag og faglige innspill.</p>\n<p>Dette er et miljø for deg som ønsker <strong>trygghet, utvikling, ansvar og en langsiktig karriere innen energi og infrastruktur</strong>.</p>\n</section>\n",
+  "sourceurl": "",
+  "source": "Stillingsregistrering",
+  "applicationUrl": "",
+  "applicationDue": "2027-01-10",
+  "occupationCategories": [
+   {
+    "level1": "Håndverkere",
+    "level2": "Elektriker/elektro"
+   }
+  ],
+  "categoryList": [
+   {
+    "categoryType": "ESCO",
+    "code": "http://data.europa.eu/esco/isco/C7411",
+    "name": "Energimontør høyspenning",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "JANZZ",
+    "code": "69652",
+    "name": "Energimontør høyspenning",
+    "description": "",
+    "score": 1.0
+   },
+   {
+    "categoryType": "STYRK08",
+    "code": "7411",
+    "name": "Elektrikere",
+    "description": "",
+    "score": 1.0
+   }
+  ],
+  "jobtitle": "Energimontør høyspenning",
+  "link": "https://arbeidsplassen.nav.no/stillinger/stilling/6717d3dc-a06a-4801-95a2-d4894063bb33",
+  "employer": {
+   "name": "Staras As",
+   "description": "<p>Hos <strong>Staras</strong> står din integritet, dine ambisjoner og din langsiktige utvikling i sentrum. Vi ser ikke bare på hvilken jobb du kan få nå, men også på hvordan neste steg kan bidra til en sterkere og mer bærekraftig karriere.</p>\n<p>Vi jobber med rekruttering, omstilling og karriererådgivning, og bistår kandidater som ønsker nye muligheter, et karriereskifte eller en langsiktig utvikling i arbeidslivet.</p>\n<p>Du er mer enn en CV. Vi ser på erfaringen din, kompetansen din, potensialet ditt og hva som faktisk er riktig for deg.</p>\n<p>Vi er et åpent og tilgjengelig selskap, og hos oss er det lav terskel for å ta kontakt. Har du spørsmål, trenger råd eller bare ønsker å diskutere mulighetene dine, er du alltid velkommen til å kontakte oss. Vi er hyggelige, jordnære og snakker gjerne med alle som tar kontakt.</p>\n<p>Som kandidat får du profesjonell og personlig oppfølging gjennom hele prosessen, med tydelig kommunikasjon, rådgivning og støtte i viktige karrierevalg.</p>\n<p>Hos Staras handler det om å bygge gode relasjoner.</p>\n",
+   "homepage": "https://www.staras.no/"
+  },
+  "engagementtype": "Fast",
+  "extent": "Heltid",
+  "starttime": "Etter avtale",
+  "positioncount": "1",
+  "sector": "Privat"
+ }
+}

@@ -1,0 +1,107 @@
+"""Pull NAV's job feed and write site/data/jobs.json.
+
+Run: python -m ungjobb.nav
+First run backfills BACKFILL_DAYS; later runs resume from the saved feed page.
+"""
+import concurrent.futures as cf
+import json
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
+from pathlib import Path
+
+from ungjobb.store import apply_events, build_jobs
+
+BASE = "https://pam-stilling-feed.nav.no"
+BACKFILL_DAYS = 42
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "state" / "state.json"
+OUT = ROOT / "site" / "data" / "jobs.json"
+
+
+def _get(url, token=None, headers=None):
+    h = dict(headers or {})
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+        return r.read().decode()
+
+
+def public_token():
+    return _get(f"{BASE}/api/publicToken").strip().splitlines()[-1].strip()
+
+
+def read_pages(token, start_page):
+    """Yield (page_id, items) following next_url until the feed has nothing new."""
+    if start_page:
+        url, headers = f"{BASE}/api/v1/feed/{start_page}", {}
+    else:
+        since = datetime.now(timezone.utc) - timedelta(days=BACKFILL_DAYS)
+        url, headers = f"{BASE}/api/v1/feed", {"If-Modified-Since": format_datetime(since, usegmt=True)}
+    while url:
+        page = json.loads(_get(url, token, headers))
+        headers = {}
+        yield page["id"], page.get("items", [])
+        if not page.get("items") or not page.get("next_url"):
+            return
+        url = BASE + page["next_url"]
+
+
+def fetch_ad(token, entry_url):
+    try:
+        return json.loads(_get(BASE + entry_url, token)).get("ad_content")
+    except Exception as e:  # one bad ad should not stop the run
+        print("skip", entry_url, e, file=sys.stderr)
+        return None
+
+
+def plan_events(latest, fetched):
+    """latest: uuid -> feed item (last event wins). fetched: uuid -> ad_content or None
+    for the Oslo ACTIVE ones. Returns (events, failed_fetch_count). Ads that are inactive
+    or no longer in Oslo are removed; failed fetches produce no event so the old copy stays."""
+    events, failed = [], 0
+    for uuid, it in latest.items():
+        fe = it["_feed_entry"]
+        if fe["status"] != "ACTIVE" or fe.get("municipal") != "OSLO":
+            events.append({"uuid": uuid, "status": "INACTIVE", "ad": None})
+        elif fetched.get(uuid):
+            events.append({"uuid": uuid, "status": "ACTIVE", "ad": fetched[uuid]})
+        else:
+            failed += 1
+    return events, failed
+
+
+def main():
+    saved = json.loads(STATE.read_text()) if STATE.exists() else {"page": None, "ads": {}}
+    token = public_token()
+    latest, last_page = {}, saved["page"]
+    for page_id, items in read_pages(token, saved["page"]):
+        last_page = page_id
+        for it in items:
+            latest[it["_feed_entry"]["uuid"]] = it  # last event per ad wins
+    print(f"{len(latest)} changed ads in feed")
+
+    oslo = [it for it in latest.values()
+            if it["_feed_entry"]["status"] == "ACTIVE" and it["_feed_entry"].get("municipal") == "OSLO"]
+    with cf.ThreadPoolExecutor(16) as ex:
+        ads = list(ex.map(lambda it: fetch_ad(token, it["url"]), oslo))
+    fetched = {it["_feed_entry"]["uuid"]: ad for it, ad in zip(oslo, ads)}
+    events, failed = plan_events(latest, fetched)
+    if failed:
+        # Keep the old resume point so the failed ads are read again next run.
+        print(f"{failed} ads could not be fetched; will retry next run", file=sys.stderr)
+        last_page = saved["page"]
+    state = apply_events(saved["ads"], events)
+
+    jobs = build_jobs(state, date.today())
+    STATE.parent.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps({"page": last_page, "ads": state}, ensure_ascii=False))
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({"updated": date.today().isoformat(), "jobs": jobs},
+                              ensure_ascii=False, indent=1))
+    print(f"{len(state)} live Oslo ads, {len(jobs)} youth jobs -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()

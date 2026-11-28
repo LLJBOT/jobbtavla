@@ -1,0 +1,76 @@
+"""Keep the set of live ads and turn them into the jobs.json the site reads."""
+import re
+from datetime import date
+
+from ungjobb.classify import is_youth_fit, job_type, plain_text
+from ungjobb.names import category, short_title
+
+UNDER18 = re.compile(
+    r"\b(fylt 1[3-7]|fra 1[3-7] år|1[3-7] år eller eldre|under 18|"
+    r"(er du|du er|for deg|deg som er|søkere)( mellom)? 1[3-7]\s?(-|–|og|til)\s?(1[7-9]|2[0-3]) år)\b", re.I)
+
+
+def apply_events(state, events):
+    """events: [{"uuid", "status", "ad"}]. ACTIVE stores the ad, anything else removes it."""
+    state = dict(state)
+    for e in events:
+        if e["status"] == "ACTIVE" and e.get("ad"):
+            state[e["uuid"]] = e["ad"]
+        else:
+            state.pop(e["uuid"], None)
+    return state
+
+
+def _area(ad):
+    locs = ad.get("workLocations") or []
+    city = (locs[0].get("city") if locs else None) or "Oslo"
+    return city.title()
+
+
+def to_job(ad):
+    text = f"{ad.get('title') or ''} {plain_text(ad.get('description'))}"
+    return {
+        "id": ad["uuid"],
+        "title": ad.get("title") or "",
+        "short": short_title(ad),
+        "cat": category(ad),
+        "employer": (ad.get("employer") or {}).get("name") or "",
+        "area": _area(ad),
+        "type": job_type(ad),
+        "under18": bool(UNDER18.search(text)),
+        "deadline": ad.get("applicationDue") or "",
+        "published": ad.get("published") or "",
+        "link": f"https://arbeidsplassen.nav.no/stillinger/stilling/{ad['uuid']}",
+    }
+
+
+def _parse_date(value):
+    """ISO (2026-11-20...) or Norwegian (20.11.2026). Anything else -> None."""
+    value = (value or "").strip()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", value) or None
+    if m:
+        y, mo, d = m.groups()
+    else:
+        m = re.match(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", value)
+        if not m:
+            return None
+        d, mo, y = m.groups()
+    try:
+        return date(int(y), int(mo), int(d))
+    except ValueError:
+        return None
+
+
+def _expired(ad, today):
+    """Hidden once the ad expires or its application deadline has passed."""
+    for key in ("expires", "applicationDue"):
+        when = _parse_date(ad.get(key))
+        if when and when < today:
+            return True
+    return False
+
+
+def build_jobs(state, today):
+    jobs = [to_job(ad) for ad in state.values()
+            if is_youth_fit(ad) and not _expired(ad, today)]
+    return sorted(jobs, key=lambda j: j["published"], reverse=True)
