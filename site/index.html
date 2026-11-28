@@ -13,183 +13,206 @@
 <meta property="og:image" content="https://lljbot.github.io/jobbtavla/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jobbtavla: deltid, ekstrahjelp og sommerjobb for unge i Oslo">
+<meta property="og:image:alt" content="Jobbtavla: lapper med deltidsjobber hengt opp på en korktavle">
 <meta property="og:locale" content="nb_NO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#172a6e">
+<meta name="theme-color" content="#b48a62">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain and upbeat, like a friend who knows where the jobs are.
-   IDEA: a departure board in royal navy – live numbers, line badges for job types, every job a departure.
-   PICTURE: the live board: big counts you can tap, category tiles, then the list.
-   COLOUR and TYPE: royal navy board, white text, sun-yellow numbers; four badge colours; Overpass (road-sign lettering).
-   LAYOUT: board band full width, under-18 guide on a light band below, NAV credit at the foot. */
+/* VOICE: plain and friendly, like a note on the shop's noticeboard.
+   IDEA: an oppslagstavle – a cork board where "Hjelp søkes" notes get pinned up.
+   PICTURE: the board itself, covered in paper notes, one per job, coloured by type.
+   COLOUR and TYPE: flat cork, paper white, four sticky-note colours, red pins, black ink; Archivo, condensed for the notes like printed flyers.
+   LAYOUT: a pinned paper header sheet, controls on a paper strip, a grid of notes, an under-18 sheet below. */
 :root{color-scheme:light dark;
-  --board:light-dark(#172a6e,#0f1c4d);--board2:light-dark(#21378a,#18296a);--board3:light-dark(#2c45a3,#213585);
-  --on:#fff;--dim:light-dark(#c9d4f7,#a9b8e8);--sun:#ffc43d;
-  --bg:light-dark(#f7f8fd,#0a1030);--ink:light-dark(#111a3f,#e7ebfa);--soft:light-dark(#4d5880,#a9b3d6);--line:light-dark(#dde2f3,#222c57);
-  --deltid:#4d8dff;--sommerjobb:#ffc43d;--vikar:#2fcf86;--ekstrahjelp:#ff7aa8}
+  --cork:light-dark(#b48a62,#5a4431);--speck:light-dark(#9c744d,#46351f);
+  --paper:light-dark(#fbfaf6,#e9e4d8);--ink:#1d1b18;--soft:#5b554c;--rule:#d9d3c5;
+  --pin:#d0362b;
+  --deltid:#ffe27a;--ekstrahjelp:#ffc3d1;--vikar:#c2ead2;--sommerjobb:#bfd9ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-button{font-family:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-.board{background:var(--board);color:var(--on)}
-h1{font-weight:900;font-size:clamp(36px,6vw,58px);line-height:1;margin:0 0 4px;text-wrap:balance}
-.lede{margin:0 0 20px;color:var(--dim);font-size:17px}
-h2{font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+html{background:var(--cork)}
+body{margin:0;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;
+  background-color:var(--cork);
+  background-image:radial-gradient(var(--speck) 1px,transparent 1.4px),radial-gradient(var(--speck) .8px,transparent 1.2px);
+  background-size:23px 19px,31px 27px;background-position:0 0,11px 7px}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
 
-/* live numbers */
-.stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:22px}
-.stat{background:var(--board2);border:2px solid transparent;border-radius:14px;padding:14px 16px;text-align:left;color:var(--on);cursor:pointer;min-height:44px}
-.stat b{display:block;font-weight:900;font-size:clamp(30px,5vw,52px);line-height:1;color:var(--sun);font-variant-numeric:tabular-nums}
-.stat span{color:var(--dim);font-size:15px}
-.stat[aria-pressed=true]{border-color:var(--sun);background:var(--board3)}
-.stat.all{cursor:default}
+/* paper sheets */
+.sheet{position:relative;background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px -8px rgba(40,25,10,.55)}
+.pin{position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--pin);box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),0 2px 2px rgba(0,0,0,.3)}
 
-/* category tiles */
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.cat{background:transparent;border:2px solid var(--board3);border-radius:12px;color:var(--on);padding:10px 12px;text-align:left;cursor:pointer;min-height:64px}
-.cat b{display:block;font-size:22px;font-weight:900;line-height:1.1}
-.cat span{font-size:14px;color:var(--dim);font-weight:600}
-.cat[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--board)}
-.cat[aria-pressed=true] span{color:var(--board)}
+/* header */
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:30px 32px 26px;transform:rotate(-.4deg);margin-bottom:26px}
+.head .pin{left:28px;margin:0}
+h1{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(52px,9vw,104px);line-height:.88;letter-spacing:-.01em}
+.lede{margin:12px 0 0;font-size:18px;max-width:34ch;color:var(--soft)}
+.tally{list-style:none;margin:0;padding:0;align-self:end;border-top:2px solid var(--ink)}
+.tally li{border-bottom:1px solid var(--rule)}
+.tally button,.tally .row0{display:flex;align-items:baseline;gap:12px;width:100%;padding:8px 0;border:0;background:none;text-align:left;cursor:pointer}
+.tally .row0{cursor:default}
+.tally b{font-weight:900;font-stretch:75%;font-size:34px;line-height:1;min-width:2.4ch;font-variant-numeric:tabular-nums}
+.tally span{font-size:16px}
+.tally button[aria-pressed=true]{background:var(--deltid)}
+.tally button[aria-pressed=true] span::after{content:" – vises nå";color:var(--soft)}
 
-/* type tabs + search */
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--board2);padding:4px;border-radius:24px}
-.tab{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:transparent;color:var(--dim);font-weight:600;font-size:15px;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--on);color:var(--board)}
-.search{flex:1 1 220px;min-height:48px;border-radius:24px;border:2px solid transparent;background:#fff;color:#111a3f;font:16px Overpass,sans-serif;padding:0 18px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
-.deltid{background:var(--deltid)}.sommerjobb{background:var(--sommerjobb)}.vikar{background:var(--vikar)}.ekstrahjelp{background:var(--ekstrahjelp)}
+/* controls strip */
+.controls{padding:16px 18px;margin-bottom:28px;display:grid;gap:12px;transform:rotate(.25deg)}
+.line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.line>small{font-weight:700;font-size:14px;margin-right:6px;min-width:5.5em}
+.chip{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip i{font-style:normal;font-weight:400;opacity:.65;font-size:13px}
+.sw{width:12px;height:12px;border:1px solid rgba(0,0,0,.35);flex:none}
+.search{flex:1 1 260px;min-height:44px;border:0;border-bottom:2px solid var(--ink);background:transparent;font:17px Archivo,sans-serif;padding:0 2px;color:var(--ink)}
+.search::placeholder{color:#8a8377}
+.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:15px}
+.reset{border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;min-height:32px;font-size:15px}
 
-/* list */
-.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--dim);font-size:15px;margin-bottom:8px}
-.explain{background:var(--board2);border-radius:10px;margin:0 0 10px;padding:0 14px;font-size:15px}
-.explain summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;color:var(--on)}
-.explain p{margin:0 0 10px;color:var(--dim);max-width:68ch}.explain b{color:var(--on)}
-.reset{background:none;border:0;color:var(--on);text-decoration:underline;font-size:15px;cursor:pointer;padding:0;min-height:32px}
-ul.rows{list-style:none;margin:0;padding:0}
-.item{margin-bottom:6px;border-radius:10px;background:var(--board2);overflow:hidden}
-.item.open{background:var(--board3);box-shadow:0 0 0 2px var(--sun)}
-.row{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;padding:12px 14px 12px 0;border:0;background:transparent;color:var(--on);text-align:left;font:inherit;cursor:pointer}
-.item:not(.open):hover{background:var(--board3)}
-.panel{padding:4px 18px 18px 22px}
-.title-full{margin:0 0 8px;color:var(--dim);font-size:14px;font-style:italic}
-.sum{margin:0 0 14px;font-size:16px;max-width:70ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.facts div{background:var(--board);border-radius:10px;padding:6px 12px}
-.facts dt{font-size:13px;color:var(--dim)}.facts dd{margin:0;font-weight:800;font-size:15px}
-.apply{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:27px;background:var(--sun);color:#111a3f;font-weight:900;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;max-width:480px}
-.apply:hover{filter:brightness(1.07)}
-.note{margin:8px 0 0;font-size:13px;color:var(--dim)}
-@media(prefers-reduced-motion:no-preference){.item.open .panel{animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
-.row .bar6{grid-row:span 2;align-self:stretch;border-radius:0 4px 4px 0}
-.short{font-weight:800;font-size:18px;line-height:1.25}
-.meta{color:var(--dim);font-size:15px;grid-column:2}
-.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;font-size:13px;font-weight:800;vertical-align:2px;white-space:nowrap}
-.tag.new{background:var(--sun);color:#111a3f}.tag.soon{background:var(--on);color:var(--board)}.tag.u18{background:var(--vikar);color:#04140b}
-.when{text-align:right;white-space:nowrap;font-size:14px;color:var(--dim);grid-row:span 2}
-.when b{display:block;color:var(--on);font-size:17px}
-.when small{font-size:14px}
-.more{margin-top:14px;min-height:48px;padding:0 24px;border-radius:24px;border:2px solid var(--on);background:transparent;color:var(--on);font-weight:700;font-size:16px;cursor:pointer}
-.empty{padding:24px 4px;color:var(--dim);font-size:17px}
-.finn{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:24px;color:var(--dim);font-size:15px}
-.finn a{color:var(--on);font-weight:700}
+/* the board of notes */
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:30px 24px}
+.note{position:relative;width:100%;min-height:200px;display:flex;flex-direction:column;align-items:flex-start;padding:24px 18px 14px;border:0;text-align:left;cursor:pointer;
+  transform:rotate(var(--r));box-shadow:0 1px 0 rgba(0,0,0,.06),0 7px 12px -9px rgba(40,25,10,.7)}
+.note:hover{transform:rotate(0) translateY(-2px)}
+.note.deltid{background:var(--deltid)}.note.ekstrahjelp{background:var(--ekstrahjelp)}.note.vikar{background:var(--vikar)}.note.sommerjobb{background:var(--sommerjobb)}
+.kind{font-size:13px;font-weight:700;margin-bottom:6px}
+.note h3{margin:0 0 6px;font-weight:850;font-stretch:78%;font-size:25px;line-height:1.02;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.note h3.long{font-size:21px;font-stretch:70%}
+.emp{font-size:15px;color:#3d3930;margin-bottom:12px}
+.foot{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:end;gap:8px;border-top:1.5px dashed rgba(0,0,0,.35);padding-top:8px;font-size:14px}
+.foot b{font-weight:800}
+.stamp{position:absolute;top:10px;right:10px;font-weight:900;font-stretch:80%;font-size:13px;color:var(--pin);border:2px solid var(--pin);padding:0 5px;transform:rotate(6deg)}
+.stamp.soon{color:var(--ink);border-color:var(--ink);transform:rotate(-4deg)}
+.u18{font-size:13px;font-weight:700;background:rgba(255,255,255,.6);padding:0 5px}
+.more{display:block;margin:34px auto 0;min-height:48px;padding:0 26px;border:0;background:var(--paper);font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 12px -8px rgba(40,25,10,.6)}
+.empty{grid-column:1/-1;padding:26px;background:var(--paper);font-size:17px}
+.finn{margin-top:30px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;transform:rotate(-.3deg);font-size:15px}
+.finn a{font-weight:700}
 
-/* under 18 */
-#under18 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:18px}
-.place{padding:16px 0;border-top:2px solid var(--line)}
-.place h3{margin:0;font-size:19px;line-height:1.25}
-.place .k{color:var(--soft);font-size:15px;margin:2px 0 6px}
-.place p{margin:0 0 6px}
-.age{float:right;margin-left:12px;font-weight:900;font-size:15px;white-space:nowrap;color:var(--board)}
-:root[data-theme=dark] .age{color:var(--sun)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .age{color:var(--sun)}}
-.place a{font-size:15px;color:var(--soft)}
-.tips{max-width:68ch}.tips li{margin-bottom:6px}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-@media(max-width:860px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){
-  .stats{grid-template-columns:1fr 1fr}.stat.all{grid-column:1/-1}
-  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{flex:none;padding:0 12px}
-  .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .cat{flex:0 0 42%;scroll-snap-align:start}
-  .row{grid-template-columns:6px minmax(0,1fr)}
-  .when{grid-row:auto;grid-column:2;text-align:left}
-  .when b{display:inline;font-size:15px}
+/* job dialog */
+dialog{border:0;padding:0;max-width:min(560px,calc(100% - 24px));width:100%;background:transparent;color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(30,20,10,.55)}
+.card{position:relative;padding:30px 26px 22px;background:var(--paper);max-height:calc(100vh - 40px);overflow:auto}
+.card .kind{display:inline-block;padding:2px 8px;margin-bottom:10px}
+.card h2{margin:0 0 4px;font-weight:900;font-stretch:75%;font-size:clamp(30px,6vw,40px);line-height:1;padding-right:36px}
+.card .emp{margin-bottom:6px}
+.orig{font-size:14px;color:var(--soft);margin:0 0 14px}
+.sum{margin:0 0 16px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 20px;border-top:2px solid var(--ink)}
+.facts div{padding:8px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:13px;color:var(--soft)}.facts dd{margin:0;font-weight:800}
+.apply{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;background:var(--ink);color:var(--paper);font-weight:800;font-size:18px;text-decoration:none;text-align:center}
+.apply:hover{background:#000}
+.note2{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer}
+
+/* under 18 + footer */
+.u18sheet{margin-top:56px;padding:34px 32px 30px;transform:rotate(.3deg)}
+.u18sheet .pin{left:auto;right:40px;margin:0}
+h2.big{margin:0 0 8px;font-weight:900;font-stretch:75%;font-size:clamp(32px,5vw,50px);line-height:1}
+.intro{max-width:62ch;color:var(--soft);margin:0 0 18px}
+.places{list-style:none;margin:0 0 26px;padding:0;border-top:2px solid var(--ink)}
+.places li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.places h3{margin:0;font-size:19px;font-weight:800}
+.places .k{color:var(--soft);font-size:15px}
+.places p{grid-column:1/-1;margin:4px 0 0;max-width:70ch}
+.age{font-weight:900;font-stretch:80%;font-size:18px;white-space:nowrap;text-align:right}
+.places a{font-size:14px;color:var(--soft)}
+.tips{margin:0;padding-left:1.2em;max-width:68ch}.tips li{margin-bottom:6px}
+footer{margin-top:40px;color:#2d241a;font-size:14px;max-width:80ch}
+footer a{font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) footer{color:#e9e4d8}}
+:root[data-theme=dark] footer{color:#e9e4d8}
+
+@media(max-width:700px){
+  .head{grid-template-columns:1fr;padding:24px 18px 16px;gap:14px}
+  .lede{font-size:16px}
+  .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+  .tally li{border-bottom:0}
+  .tally button,.tally .row0{flex-direction:column;gap:0;padding:8px 4px 6px 0;height:100%}
+  .tally b{font-size:30px}.tally span{font-size:13px;line-height:1.25}
+  .tally button[aria-pressed=true] span::after{content:""}
+  .controls{padding:12px 0 12px 12px;gap:10px}
+  .line{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:12px}
+  .line::-webkit-scrollbar{display:none}
+  .line>small{display:none}
+  .chip{flex:none}
+  .status{padding-right:12px;font-size:14px}
+  .apply{font-size:17px}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .note{min-height:168px;padding:20px 12px 10px}
+  .note h3{font-size:19px;font-stretch:68%}.note h3.long{font-size:17px;font-stretch:64%}
+  .kind{font-size:12px}.emp{font-size:13px;margin-bottom:8px}
+  .foot{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px}
+  .stamp{font-size:11px;top:7px;right:7px}
+  .u18sheet{padding:28px 20px 22px}
 }
-@media(prefers-reduced-motion:no-preference){.stat b{transition:color .2s}}
+@media(prefers-reduced-motion:reduce){.note,.note:hover{transform:none}}
 </style>
 </head>
 <body>
-<section class="band board" aria-labelledby="t">
- <div class="wrap">
-  <h1 id="t">Jobbtavla</h1>
-  <p class="lede">Jobber for unge i Oslo, oppdatert hver morgen.</p>
+<div class="wrap">
 
-  <div class="stats">
-   <div class="stat all"><b id="nAll">–</b><span>jobber du kan søke på nå</span></div>
-   <button class="stat" id="fNew" aria-pressed="false"><b id="nNew">–</b><span>nye siste 3 dager</span></button>
-   <button class="stat" id="fSoon" aria-pressed="false"><b id="nSoon">–</b><span>har frist innen 7 dager</span></button>
+ <header class="sheet head">
+  <span class="pin" aria-hidden="true"></span>
+  <div>
+   <h1>Jobbtavla</h1>
+   <p class="lede">Deltid, ekstrahjelp og sommerjobb for unge i Oslo. Nye lapper hver morgen.</p>
   </div>
+  <ul class="tally">
+   <li><span class="row0"><b id="nAll">–</b><span>jobber på tavla nå</span></span></li>
+   <li><button id="fNew" aria-pressed="false"><b id="nNew">–</b><span>nye siste 3 dager</span></button></li>
+   <li><button id="fSoon" aria-pressed="false"><b id="nSoon">–</b><span>har frist innen 7 dager</span></button></li>
+  </ul>
+ </header>
 
-  <div class="cats" id="cats" role="group" aria-label="Velg type arbeidsplass"></div>
-
-  <div class="bar">
-   <div class="tabs" role="group" aria-label="Velg jobbtype" id="tabs">
-    <button class="tab" data-type="" aria-pressed="true">Alle</button>
-    <button class="tab" data-type="deltid" aria-pressed="false"><span class="dot deltid"></span>Deltid</button>
-    <button class="tab" data-type="ekstrahjelp" aria-pressed="false"><span class="dot ekstrahjelp"></span>Ekstrahjelp</button>
-    <button class="tab" data-type="vikar" aria-pressed="false"><span class="dot vikar"></span>Vikar</button>
-    <button class="tab" data-type="sommerjobb" aria-pressed="false"><span class="dot sommerjobb"></span>Sommer</button>
-   </div>
-   <input class="search" id="q" type="search" placeholder="Søk: kafé, Kiwi, barnehage…" aria-label="Søk i jobbene">
+ <section class="sheet controls" aria-label="Filtrer jobbene">
+  <div class="line" id="tabs" role="group" aria-label="Jobbtype">
+   <small>Type</small>
+   <button class="chip" data-type="" aria-pressed="true">Alle</button>
+   <button class="chip" data-type="deltid" aria-pressed="false"><span class="sw" style="background:var(--deltid)"></span>Deltid</button>
+   <button class="chip" data-type="ekstrahjelp" aria-pressed="false"><span class="sw" style="background:var(--ekstrahjelp)"></span>Ekstrahjelp</button>
+   <button class="chip" data-type="vikar" aria-pressed="false"><span class="sw" style="background:var(--vikar)"></span>Vikar</button>
+   <button class="chip" data-type="sommerjobb" aria-pressed="false"><span class="sw" style="background:var(--sommerjobb)"></span>Sommer</button>
   </div>
+  <div class="line" id="cats" role="group" aria-label="Arbeidsplass"></div>
+  <div class="line"><input class="search" id="q" type="search" placeholder="Søk etter kafé, Kiwi, barnehage …" aria-label="Søk i jobbene"></div>
+  <div class="status"><span id="count" aria-live="polite">Henter jobber …</span><button class="reset" id="reset" hidden>Vis alle igjen</button></div>
+ </section>
 
-  <div class="status"><span id="count" aria-live="polite">Henter jobber…</span><button class="reset" id="reset" hidden>Vis alle igjen</button></div>
-  <details class="explain">
-   <summary>Hva betyr «frist»?</summary>
-   <p><b>Frist</b> (søknadsfrist) er siste dag du kan sende søknaden. Etter fristen tar de ikke imot flere søkere.</p>
-   <p><b>Snarest</b> eller <b>fortløpende</b> betyr at de ansetter så fort de finner noen. Søk med en gang – jobben kan være borte før du vet ordet av det.</p>
-  </details>
-  <ul class="rows" id="rows"></ul>
-  <button class="more" id="more" hidden>Vis flere jobber</button>
-  <div class="finn">
-   <span>Flere deltidsjobber ligger på Finn:</span>
-   <a href="https://www.finn.no/job/search?extent=3942&amp;location=1.20001.20061" target="_blank" rel="noopener" data-track="finn-lenke" data-title="Finn">Se deltidsjobber i Oslo på Finn</a>
-   <a href="#under18">Er du under 18?</a>
-  </div>
+ <ul class="board" id="rows"></ul>
+ <button class="more" id="more" hidden>Vis flere lapper</button>
+
+ <div class="sheet finn">
+  <span>Flere deltidsjobber ligger på Finn.</span>
+  <a href="https://www.finn.no/job/search?extent=3942&amp;location=1.20001.20061" target="_blank" rel="noopener" data-track="finn-lenke" data-title="Finn">Se deltidsjobber i Oslo på Finn</a>
+  <a href="#under18">Er du under 18?</a>
  </div>
-</section>
 
-<section class="band" id="under18" aria-labelledby="u">
- <div class="wrap">
-  <h2 id="u">Under 18? Her ansetter de 15–17-åringer</h2>
-  <p class="tips">De fleste jobbene for under 18 blir aldri lagt ut på nett. Disse stedene har vist at de ansetter unge, og hver av dem har en kilde du kan sjekke.</p>
-  <div class="grid" id="places"></div>
-  <h2 style="margin-top:36px;font-size:24px">Slik øker du sjansen</h2>
+ <section class="sheet u18sheet" id="under18" aria-labelledby="u">
+  <span class="pin" aria-hidden="true"></span>
+  <h2 class="big" id="u">Under 18?</h2>
+  <p class="intro">De fleste jobbene for 15–17-åringer blir aldri lagt ut på nett. Disse stedene har vist at de ansetter unge, og hvert av dem har en kilde du kan sjekke selv.</p>
+  <ul class="places" id="places"></ul>
+  <h3 style="margin:0 0 8px;font-size:21px;font-weight:800">Slik øker du sjansen</h3>
   <ul class="tips">
    <li>Fortell alle at du ser etter jobb: naboer, trenere, foreldrene til venner. Det er slik de fleste unge får sin første jobb.</li>
    <li>Gå innom butikker og kafeer når det er rolig, gjerne tidlig på dagen, og spør etter lederen. Ha en kort CV med deg.</li>
    <li>Søk sommerjobb i bydelen din i februar og mars. Fristene kommer tidlig.</li>
    <li>Mange butikker krever 18 år fordi du må kunne selge alkohol og tobakk. Se heller etter kafé, fastfood, fornøyelsespark og kommunen.</li>
   </ul>
- </div>
-</section>
+ </section>
 
-<footer class="band">
- <div class="wrap" id="credit">Stillingsdata fra <a href="https://arbeidsplassen.nav.no">arbeidsplassen.no (NAV)</a>, CC BY 4.0. Vi viser bare et utvalg som passer for unge, og hver jobb lenker til den opprinnelige annonsen. Vi teller besøk anonymt med GoatCounter, uten cookies.</div>
-</footer>
+ <footer id="credit">Stillingsdata fra <a href="https://arbeidsplassen.nav.no">arbeidsplassen.no (NAV)</a>, CC BY 4.0. Vi viser bare et utvalg som passer for unge, og hver jobb lenker til den opprinnelige annonsen. Vi teller besøk anonymt med GoatCounter, uten cookies.</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="card" id="card"></div></dialog>
 
 <script>
 {
@@ -201,9 +224,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CATS=[['butikk','Butikk'],['mat','Mat og kafé'],['barn','Barn og skole'],['omsorg','Omsorg og assistent'],['kultur','Kultur og media'],['annet','Annet']];
 const TYPE={deltid:'Deltid',ekstrahjelp:'Ekstrahjelp',vikar:'Tilkallingsvikar',sommerjobb:'Sommerjobb'};
 const MONTHS=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
-const PAGE=25,DAY=864e5;
+const PAGE=24,DAY=864e5;
 const $=id=>document.getElementById(id);
-let jobs=[],shown=PAGE,open=null;
+let jobs=[],shown=PAGE;
 const f={type:'',cat:'',q:'',isNew:false,soon:false};
 
 function parse(d){
@@ -213,10 +236,12 @@ function parse(d){
   return null;
 }
 function fmt(d,raw){
-  if(!d) return raw||'Se annonsen';
+  if(!d) return raw||'se annonsen';
   return `${d.getDate()}. ${MONTHS[d.getMonth()]}${d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}`;
 }
 const today=new Date();today.setHours(0,0,0,0);
+// each note hangs at its own small angle, the same every visit
+const tilt=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))|0;return ((Math.abs(h)%31)-15)/10};
 
 function match(j,skip){
   return (skip==='type'||!f.type||j.type===f.type)
@@ -225,63 +250,58 @@ function match(j,skip){
    &&(!f.q||j.hay.includes(f.q));
 }
 
-function panel(j){
-  const d=j.details||{};
-  const start=parse(d.start);
-  const facts=[
-    ['Stilling',d.percent||(j.type==='deltid'?'Deltid':TYPE[j.type])],
-    ['Ansettelse',d.engagement],
-    ['Oppstart',start?fmt(start):d.start],
-    ['Søknadsfrist',fmt(j.due,j.deadline)],
-    ['Antall stillinger',d.positions],
-  ].filter(f=>f[1]);
-  return `<p class="title-full">${esc(j.title)}</p>
-   ${d.summary?`<p class="sum">${esc(d.summary)}</p>`:''}
-   <dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-   <a class="apply" href="${esc(j.link)}" target="_blank" rel="noopener" data-track="sok-nav" data-title="${esc(j.cat+' / '+j.type)}">Les hele annonsen og søk på NAV</a>
-   <p class="note">Du søker direkte hos arbeidsgiveren via NAV. Vi ser ikke søknaden din.</p>`;
-}
-
 function render(){
   const list=jobs.filter(j=>match(j));
-  // counts per category reflect the other active filters
-  $('cats').innerHTML=CATS.map(([id,name])=>{
+  $('cats').innerHTML='<small>Arbeidsplass</small>'+CATS.map(([id,name])=>{
     const n=jobs.filter(j=>j.cat===id&&match(j,'cat')).length;
-    return `<button class="cat" data-cat="${id}" aria-pressed="${f.cat===id}"><b>${n}</b><span>${esc(name)}</span></button>`;
+    return `<button class="chip" data-cat="${id}" aria-pressed="${f.cat===id}">${esc(name)} <i>${n}</i></button>`;
   }).join('');
   $('rows').innerHTML=list.slice(0,shown).map(j=>`
-   <li class="item${open===j.id?' open':''}"><button class="row" aria-expanded="${open===j.id}" aria-controls="p-${esc(j.id)}" data-id="${esc(j.id)}">
-    <span class="bar6 ${esc(j.type)}" aria-label="${esc(TYPE[j.type])}"></span>
-    <span class="short">${esc(j.short)}${j.isNew?'<span class="tag new">Ny</span>':''}${j.soon?'<span class="tag soon">Frist snart</span>':''}${j.under18?'<span class="tag u18">Under 18 OK</span>':''}</span>
-    <span class="when"><small>Frist</small> <b>${esc(fmt(j.due,j.deadline))}</b></span>
-    <span class="meta">${esc(j.employer.split(',')[0])}</span>
-   </button>
-   <div class="panel" id="p-${esc(j.id)}" ${open===j.id?'':'hidden'}>${open===j.id?panel(j):''}</div></li>`).join('');
-  if(!jobs.length) $('rows').innerHTML='<li class="empty">Jobblisten er tom akkurat nå. Prøv igjen i morgen.</li>';
-  else if(!list.length) $('rows').innerHTML='<li class="empty">Ingen jobber passer. Trykk «Vis alle igjen» eller prøv et annet søkeord.</li>';
+   <li><button class="note ${esc(j.type)}" style="--r:${tilt(j.id)}deg" data-id="${esc(j.id)}" aria-haspopup="dialog">
+    <span class="kind">${esc(TYPE[j.type])}</span>
+    ${j.isNew?'<span class="stamp">NY</span>':j.soon?'<span class="stamp soon">SNART FRIST</span>':''}
+    <h3${j.short.length>20||j.short.split(' ').some(w=>w.length>18)?' class="long"':''}>${esc(j.short)}</h3>
+    <span class="emp">${esc(j.employer.split(',')[0])}</span>
+    <span class="foot"><span>Frist <b>${esc(fmt(j.due,j.deadline))}</b></span>${j.under18?'<span class="u18">Under 18 OK</span>':''}</span>
+   </button></li>`).join('');
+  if(!jobs.length) $('rows').innerHTML='<li class="empty">Tavla er tom akkurat nå. Prøv igjen i morgen.</li>';
+  else if(!list.length) $('rows').innerHTML='<li class="empty">Ingen lapper passer. Trykk «Vis alle igjen» eller prøv et annet søkeord.</li>';
   $('more').hidden=list.length<=shown;
   const active=f.type||f.cat||f.q||f.isNew||f.soon;
   $('reset').hidden=!active;
-  $('count').textContent=active?`Viser ${list.length} av ${jobs.length} jobber`:'Nyeste først. Trykk på en jobb for å se mer.';
+  $('count').textContent=active?`Viser ${list.length} av ${jobs.length} jobber`:'Nyeste lapper først. Trykk på en lapp for å lese mer.';
+}
+
+function openJob(j){
+  const d=j.details||{},start=parse(d.start);
+  const facts=[['Stilling',d.percent||TYPE[j.type]],['Ansettelse',d.engagement],['Oppstart',start?fmt(start):d.start],
+    ['Søknadsfrist',fmt(j.due,j.deadline)],['Antall stillinger',d.positions]].filter(x=>x[1]);
+  $('card').innerHTML=`
+   <button class="close" id="dClose" aria-label="Lukk">×</button>
+   <span class="kind" style="background:var(--${esc(j.type)})">${esc(TYPE[j.type])}</span>
+   <h2 id="dTitle">${esc(j.short)}</h2>
+   <div class="emp">${esc(j.employer)}</div>
+   <p class="orig">Annonsen heter: «${esc(j.title)}»</p>
+   ${d.summary?`<p class="sum">${esc(d.summary)}</p>`:''}
+   <dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+   <a class="apply" href="${esc(j.link)}" target="_blank" rel="noopener" data-track="sok-nav" data-title="${esc(j.cat+' / '+j.type)}">Les annonsen og søk på NAV</a>
+   <p class="note2">Du søker direkte hos arbeidsgiveren via NAV. Jobbtavla ser ikke søknaden din.</p>`;
+  $('dClose').addEventListener('click',()=>$('dlg').close());
+  $('dlg').showModal();
+  track('apne-jobb',`${j.cat} / ${j.type}`);
 }
 
 function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===val)))}
-
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;f.type=b.dataset.type;setPressed('.tab','type',f.type);shown=PAGE;render()});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;f.cat=f.cat===b.dataset.cat?'':b.dataset.cat;shown=PAGE;render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.type=b.dataset.type;setPressed('#tabs .chip','type',f.type);shown=PAGE;render()});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.cat=f.cat===b.dataset.cat?'':b.dataset.cat;shown=PAGE;render()});
 $('fNew').addEventListener('click',()=>{f.isNew=!f.isNew;$('fNew').setAttribute('aria-pressed',f.isNew);shown=PAGE;render()});
 $('fSoon').addEventListener('click',()=>{f.soon=!f.soon;$('fSoon').setAttribute('aria-pressed',f.soon);shown=PAGE;render()});
 $('q').addEventListener('input',()=>{f.q=$('q').value.trim().toLowerCase();shown=PAGE;render()});
 $('more').addEventListener('click',()=>{shown+=PAGE;render()});
+$('reset').addEventListener('click',()=>{Object.assign(f,{type:'',cat:'',q:'',isNew:false,soon:false});$('q').value='';setPressed('#tabs .chip','type','');$('fNew').setAttribute('aria-pressed','false');$('fSoon').setAttribute('aria-pressed','false');shown=PAGE;render()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.note');if(!b)return;const j=jobs.find(x=>x.id===b.dataset.id);if(j)openJob(j)});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-track]');if(a)track(a.dataset.track,a.dataset.title||'')});
-$('rows').addEventListener('click',e=>{
-  const b=e.target.closest('button.row');if(!b)return;
-  open=open===b.dataset.id?null:b.dataset.id;render();
-  if(open){const j=jobs.find(x=>x.id===open);if(j)track('apne-jobb',`${j.cat} / ${j.type}`)}
-  const n=document.querySelector(`button.row[data-id="${CSS.escape(b.dataset.id)}"]`);
-  if(n){n.focus({preventScroll:true});if(open)n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-});
-$('reset').addEventListener('click',()=>{Object.assign(f,{type:'',cat:'',q:'',isNew:false,soon:false});$('q').value='';setPressed('.tab','type','');$('fNew').setAttribute('aria-pressed','false');$('fSoon').setAttribute('aria-pressed','false');shown=PAGE;render()});
 
 fetch('data/jobs.json').then(r=>r.json()).then(d=>{
   jobs=(d.jobs||[]).map(j=>{
@@ -298,13 +318,11 @@ fetch('data/jobs.json').then(r=>r.json()).then(d=>{
 
 fetch('data/under18.json').then(r=>r.json()).then(list=>{
   $('places').innerHTML=list.map(p=>`
-   <article class="place">
+   <li>
+    <div><h3>${esc(p.name)}</h3><span class="k">${esc(p.kind)}</span></div>
     <span class="age">${p.minAge?'Fra '+esc(p.minAge)+' år':'Sjekk alder'}</span>
-    <h3>${esc(p.name)}</h3>
-    <p class="k">${esc(p.kind)}</p>
-    <p>${esc(p.howToApply)}</p>
-    ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" target="_blank" rel="noopener" data-track="under18-kilde" data-title="${esc(p.name)}">Kilde</a>`:''}
-   </article>`).join('');
+    <p>${esc(p.howToApply)} ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" target="_blank" rel="noopener" data-track="under18-kilde" data-title="${esc(p.name)}">Kilde</a>`:''}</p>
+   </li>`).join('');
 }).catch(()=>{$('places').textContent='Listen kunne ikke lastes.'});
 }
 </script>
