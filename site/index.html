@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jobber for unge i Oslo</title>
+<title>Jobbtavla – jobber for unge i Oslo</title>
+<meta name="description" content="Deltid, ekstrahjelp, tilkallingsvikar og sommerjobb for unge i Oslo. Nye jobber fra NAV hver morgen, og en egen guide for deg under 18.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jobbtavla">
+<meta property="og:title" content="Jobbtavla – jobber for unge i Oslo">
+<meta property="og:description" content="Deltid, ekstrahjelp og sommerjobb du faktisk kan få. Nye jobber hver morgen.">
+<meta property="og:url" content="https://lljbot.github.io/ungjobb-oslo/">
+<meta property="og:image" content="https://lljbot.github.io/ungjobb-oslo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jobbtavla: deltid, ekstrahjelp og sommerjobb for unge i Oslo">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#172a6e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -27,7 +42,8 @@ button{font-family:inherit}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 .board{background:var(--board);color:var(--on)}
-h1{font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(36px,6vw,58px);line-height:1;margin:0 0 4px;text-wrap:balance}
+.lede{margin:0 0 20px;color:var(--dim);font-size:17px}
 h2{font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
 
 /* live numbers */
@@ -118,7 +134,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <body>
 <section class="band board" aria-labelledby="t">
  <div class="wrap">
-  <h1 id="t">Jobber for unge i Oslo</h1>
+  <h1 id="t">Jobbtavla</h1>
+  <p class="lede">Jobber for unge i Oslo, oppdatert hver morgen.</p>
 
   <div class="stats">
    <div class="stat all"><b id="nAll">–</b><span>jobber du kan søke på nå</span></div>
