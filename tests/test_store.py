@@ -43,7 +43,8 @@ def test_build_jobs_keeps_only_youth_fit_newest_first():
 def test_to_job_has_no_contact_details_and_expected_keys():
     job = to_job(ADS["butikk20"])
     assert set(job) == {"id", "title", "short", "cat", "employer", "area", "type", "under18",
-                        "deadline", "published", "link"}
+                        "deadline", "published", "link", "details"}
+    assert set(job["details"]) == {"summary", "percent", "engagement", "start", "positions"}
     assert job["short"] and job["cat"]
     assert "@" not in json.dumps(job)
     assert job["link"].startswith("https://arbeidsplassen.nav.no/")
@@ -84,3 +85,31 @@ def test_unparseable_dates_do_not_crash_and_count_as_open():
     assert len(build_jobs(state, TODAY)) == 1
     state = apply_events({}, [ev("butikk20", expires="garbage", applicationDue="")])
     assert len(build_jobs(state, TODAY)) == 1
+
+
+def test_details_summary_is_short_plain_text_cut_at_a_sentence():
+    long = "<p>Vi søker en blid medarbeider.</p><p>" + "Du får jobbe i et hyggelig team. " * 20 + "</p>"
+    d = to_job(dict(ADS["butikk20"], description=long))["details"]
+    assert "<" not in d["summary"]
+    assert len(d["summary"]) <= 320
+    assert d["summary"].startswith("Vi søker en blid medarbeider.")
+    assert d["summary"].endswith(".")
+
+
+def test_details_summary_strips_emails_and_phone_numbers():
+    ad = dict(ADS["butikk20"], description="<p>Send CV til ola.nordmann@firma.no eller ring 912 34 567. Velkommen!</p>")
+    summary = to_job(ad)["details"]["summary"]
+    assert "@" not in summary and "912" not in summary
+    assert "Velkommen!" in summary
+
+
+def test_details_percent_engagement_start_positions():
+    ad = dict(ADS["butikk20"], title="BUTIKKMEDARBEIDER 20% STILLING", engagementtype="Fast",
+              starttime="Etter avtale", positioncount="2")
+    d = to_job(ad)["details"]
+    assert d == {**d, "percent": "20 %", "engagement": "Fast", "start": "Etter avtale", "positions": "2"}
+
+
+def test_job_has_no_street_address():
+    ad = dict(ADS["butikk20"], workLocations=[{"address": "Storgata 1", "postalCode": "0155", "city": "OSLO"}])
+    assert "Storgata" not in json.dumps(to_job(ad))

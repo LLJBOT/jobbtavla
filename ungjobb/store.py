@@ -27,6 +27,33 @@ def _area(ad):
     return city.title()
 
 
+EMAIL = re.compile(r"\S+@\S+\.\w+")
+PHONE = re.compile(r"(\+47\s?)?\b\d(?:\s?\d){7}\b")
+PERCENT = re.compile(r"\b(\d{1,3})\s?%")
+
+
+def _summary(ad, limit=300):
+    text = re.sub(r"\s+", " ", plain_text(ad.get("description"))).strip()
+    text = PHONE.sub("", EMAIL.sub("", text))
+    text = re.sub(r"\s+([.,!?])", r"\1", re.sub(r"\s{2,}", " ", text)).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[:end + 1] if end > 60 else cut[:cut.rfind(" ")] + " …"
+
+
+def _details(ad):
+    m = PERCENT.search(f"{ad.get('title') or ''} {plain_text(ad.get('description'))}")
+    return {
+        "summary": _summary(ad),
+        "percent": f"{m.group(1)} %" if m and 0 < int(m.group(1)) <= 100 else "",
+        "engagement": ad.get("engagementtype") or "",
+        "start": ad.get("starttime") or "",
+        "positions": str(ad.get("positioncount") or ""),
+    }
+
+
 def to_job(ad):
     text = f"{ad.get('title') or ''} {plain_text(ad.get('description'))}"
     return {
@@ -41,6 +68,7 @@ def to_job(ad):
         "deadline": ad.get("applicationDue") or "",
         "published": ad.get("published") or "",
         "link": f"https://arbeidsplassen.nav.no/stillinger/stilling/{ad['uuid']}",
+        "details": _details(ad),
     }
 
 

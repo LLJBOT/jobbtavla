@@ -62,8 +62,20 @@ h2{font-weight:800;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 1
 .explain p{margin:0 0 10px;color:var(--dim);max-width:68ch}.explain b{color:var(--on)}
 .reset{background:none;border:0;color:var(--on);text-decoration:underline;font-size:15px;cursor:pointer;padding:0;min-height:32px}
 ul.rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:12px 14px 12px 0;border-radius:10px;background:var(--board2);margin-bottom:6px;text-decoration:none;color:var(--on)}
-.row:hover{background:var(--board3)}
+.item{margin-bottom:6px;border-radius:10px;background:var(--board2);overflow:hidden}
+.item.open{background:var(--board3);box-shadow:0 0 0 2px var(--sun)}
+.row{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;padding:12px 14px 12px 0;border:0;background:transparent;color:var(--on);text-align:left;font:inherit;cursor:pointer}
+.item:not(.open):hover{background:var(--board3)}
+.panel{padding:4px 18px 18px 22px}
+.title-full{margin:0 0 8px;color:var(--dim);font-size:14px;font-style:italic}
+.sum{margin:0 0 14px;font-size:16px;max-width:70ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.facts div{background:var(--board);border-radius:10px;padding:6px 12px}
+.facts dt{font-size:13px;color:var(--dim)}.facts dd{margin:0;font-weight:800;font-size:15px}
+.apply{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:27px;background:var(--sun);color:#111a3f;font-weight:900;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;max-width:480px}
+.apply:hover{filter:brightness(1.07)}
+.note{margin:8px 0 0;font-size:13px;color:var(--dim)}
+@media(prefers-reduced-motion:no-preference){.item.open .panel{animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
 .row .bar6{grid-row:span 2;align-self:stretch;border-radius:0 4px 4px 0}
 .short{font-weight:800;font-size:18px;line-height:1.25}
 .meta{color:var(--dim);font-size:15px;grid-column:2}
@@ -170,7 +182,7 @@ const TYPE={deltid:'Deltid',ekstrahjelp:'Ekstrahjelp',vikar:'Tilkallingsvikar',s
 const MONTHS=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
 const PAGE=25,DAY=864e5;
 const $=id=>document.getElementById(id);
-let jobs=[],shown=PAGE;
+let jobs=[],shown=PAGE,open=null;
 const f={type:'',cat:'',q:'',isNew:false,soon:false};
 
 function parse(d){
@@ -192,6 +204,23 @@ function match(j,skip){
    &&(!f.q||j.hay.includes(f.q));
 }
 
+function panel(j){
+  const d=j.details||{};
+  const start=parse(d.start);
+  const facts=[
+    ['Stilling',d.percent||(j.type==='deltid'?'Deltid':TYPE[j.type])],
+    ['Ansettelse',d.engagement],
+    ['Oppstart',start?fmt(start):d.start],
+    ['Søknadsfrist',fmt(j.due,j.deadline)],
+    ['Antall stillinger',d.positions],
+  ].filter(f=>f[1]);
+  return `<p class="title-full">${esc(j.title)}</p>
+   ${d.summary?`<p class="sum">${esc(d.summary)}</p>`:''}
+   <dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+   <a class="apply" href="${esc(j.link)}" rel="noopener">Les hele annonsen og søk på NAV</a>
+   <p class="note">Du søker direkte hos arbeidsgiveren via NAV. Vi ser ikke søknaden din.</p>`;
+}
+
 function render(){
   const list=jobs.filter(j=>match(j));
   // counts per category reflect the other active filters
@@ -200,18 +229,19 @@ function render(){
     return `<button class="cat" data-cat="${id}" aria-pressed="${f.cat===id}"><b>${n}</b><span>${esc(name)}</span></button>`;
   }).join('');
   $('rows').innerHTML=list.slice(0,shown).map(j=>`
-   <li><a class="row" href="${esc(j.link)}" rel="noopener" title="${esc(j.title)}">
+   <li class="item${open===j.id?' open':''}"><button class="row" aria-expanded="${open===j.id}" aria-controls="p-${esc(j.id)}" data-id="${esc(j.id)}">
     <span class="bar6 ${esc(j.type)}" aria-label="${esc(TYPE[j.type])}"></span>
     <span class="short">${esc(j.short)}${j.isNew?'<span class="tag new">Ny</span>':''}${j.soon?'<span class="tag soon">Frist snart</span>':''}${j.under18?'<span class="tag u18">Under 18 OK</span>':''}</span>
     <span class="when"><small>Frist</small> <b>${esc(fmt(j.due,j.deadline))}</b></span>
     <span class="meta">${esc(j.employer.split(',')[0])}</span>
-   </a></li>`).join('');
+   </button>
+   <div class="panel" id="p-${esc(j.id)}" ${open===j.id?'':'hidden'}>${open===j.id?panel(j):''}</div></li>`).join('');
   if(!jobs.length) $('rows').innerHTML='<li class="empty">Jobblisten er tom akkurat nå. Prøv igjen i morgen.</li>';
   else if(!list.length) $('rows').innerHTML='<li class="empty">Ingen jobber passer. Trykk «Vis alle igjen» eller prøv et annet søkeord.</li>';
   $('more').hidden=list.length<=shown;
   const active=f.type||f.cat||f.q||f.isNew||f.soon;
   $('reset').hidden=!active;
-  $('count').textContent=active?`Viser ${list.length} av ${jobs.length} jobber`:'Nyeste først. Trykk på en jobb for å søke.';
+  $('count').textContent=active?`Viser ${list.length} av ${jobs.length} jobber`:'Nyeste først. Trykk på en jobb for å se mer.';
 }
 
 function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===val)))}
@@ -222,6 +252,12 @@ $('fNew').addEventListener('click',()=>{f.isNew=!f.isNew;$('fNew').setAttribute(
 $('fSoon').addEventListener('click',()=>{f.soon=!f.soon;$('fSoon').setAttribute('aria-pressed',f.soon);shown=PAGE;render()});
 $('q').addEventListener('input',()=>{f.q=$('q').value.trim().toLowerCase();shown=PAGE;render()});
 $('more').addEventListener('click',()=>{shown+=PAGE;render()});
+$('rows').addEventListener('click',e=>{
+  const b=e.target.closest('button.row');if(!b)return;
+  open=open===b.dataset.id?null:b.dataset.id;render();
+  const n=document.querySelector(`button.row[data-id="${CSS.escape(b.dataset.id)}"]`);
+  if(n){n.focus({preventScroll:true});if(open)n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+});
 $('reset').addEventListener('click',()=>{Object.assign(f,{type:'',cat:'',q:'',isNew:false,soon:false});$('q').value='';setPressed('.tab','type','');$('fNew').setAttribute('aria-pressed','false');$('fSoon').setAttribute('aria-pressed','false');shown=PAGE;render()});
 
 fetch('data/jobs.json').then(r=>r.json()).then(d=>{
