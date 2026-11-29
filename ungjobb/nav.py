@@ -12,6 +12,7 @@ from email.utils import format_datetime
 from pathlib import Path
 
 from ungjobb.store import apply_events, build_jobs
+from ungjobb.student import build_students, plan_student_events, title_looks_student
 
 BASE = "https://pam-stilling-feed.nav.no"
 BACKFILL_DAYS = 42
@@ -19,6 +20,7 @@ CITIES = {"OSLO", "BERGEN", "TRONDHEIM"}
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state" / "state.json"
 OUT = ROOT / "site" / "data" / "jobs.json"
+OUT_STUDENTS = ROOT / "site" / "data" / "students.json"
 
 
 def _get(url, token=None, headers=None):
@@ -75,6 +77,7 @@ def plan_events(latest, fetched):
 
 def main():
     saved = json.loads(STATE.read_text()) if STATE.exists() else {"page": None, "ads": {}}
+    saved.setdefault("students", {})
     token = public_token()
     latest, last_page = {}, saved["page"]
     for page_id, items in read_pages(token, saved["page"]):
@@ -83,25 +86,31 @@ def main():
             latest[it["_feed_entry"]["uuid"]] = it  # last event per ad wins
     print(f"{len(latest)} changed ads in feed")
 
-    oslo = [it for it in latest.values()
-            if it["_feed_entry"]["status"] == "ACTIVE" and it["_feed_entry"].get("municipal") in CITIES]
+    wanted = [it for it in latest.values() if it["_feed_entry"]["status"] == "ACTIVE" and (
+        it["_feed_entry"].get("municipal") in CITIES or title_looks_student(it["_feed_entry"].get("title")))]
     with cf.ThreadPoolExecutor(16) as ex:
-        ads = list(ex.map(lambda it: fetch_ad(token, it["url"]), oslo))
-    fetched = {it["_feed_entry"]["uuid"]: ad for it, ad in zip(oslo, ads)}
+        ads = list(ex.map(lambda it: fetch_ad(token, it["url"]), wanted))
+    fetched = {it["_feed_entry"]["uuid"]: ad for it, ad in zip(wanted, ads)}
     events, failed = plan_events(latest, fetched)
+    s_events, s_failed = plan_student_events(latest, fetched)
+    failed += s_failed
     if failed:
         # Keep the old resume point so the failed ads are read again next run.
         print(f"{failed} ads could not be fetched; will retry next run", file=sys.stderr)
         last_page = saved["page"]
     state = apply_events(saved["ads"], events)
+    students = apply_events(saved["students"], s_events)
 
     jobs = build_jobs(state, date.today())
     STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps({"page": last_page, "ads": state}, ensure_ascii=False))
+    STATE.write_text(json.dumps({"page": last_page, "ads": state, "students": students}, ensure_ascii=False))
+    student_jobs = build_students(students, date.today())
+    OUT_STUDENTS.write_text(json.dumps({"updated": date.today().isoformat(), "jobs": student_jobs},
+                                       ensure_ascii=False, indent=1))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"updated": date.today().isoformat(), "jobs": jobs},
                               ensure_ascii=False, indent=1))
-    print(f"{len(state)} live ads, {len(jobs)} youth jobs -> {OUT}")
+    print(f"{len(state)} live ads, {len(jobs)} youth jobs, {len(student_jobs)} student jobs")
 
 
 if __name__ == "__main__":
