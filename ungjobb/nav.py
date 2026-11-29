@@ -15,6 +15,7 @@ from ungjobb.store import apply_events, build_jobs
 
 BASE = "https://pam-stilling-feed.nav.no"
 BACKFILL_DAYS = 42
+CITIES = {"OSLO", "BERGEN", "TRONDHEIM"}
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state" / "state.json"
 OUT = ROOT / "site" / "data" / "jobs.json"
@@ -59,11 +60,11 @@ def fetch_ad(token, entry_url):
 def plan_events(latest, fetched):
     """latest: uuid -> feed item (last event wins). fetched: uuid -> ad_content or None
     for the Oslo ACTIVE ones. Returns (events, failed_fetch_count). Ads that are inactive
-    or no longer in Oslo are removed; failed fetches produce no event so the old copy stays."""
+    or no longer in one of CITIES are removed; failed fetches produce no event so the old copy stays."""
     events, failed = [], 0
     for uuid, it in latest.items():
         fe = it["_feed_entry"]
-        if fe["status"] != "ACTIVE" or fe.get("municipal") != "OSLO":
+        if fe["status"] != "ACTIVE" or fe.get("municipal") not in CITIES:
             events.append({"uuid": uuid, "status": "INACTIVE", "ad": None})
         elif fetched.get(uuid):
             events.append({"uuid": uuid, "status": "ACTIVE", "ad": fetched[uuid]})
@@ -83,7 +84,7 @@ def main():
     print(f"{len(latest)} changed ads in feed")
 
     oslo = [it for it in latest.values()
-            if it["_feed_entry"]["status"] == "ACTIVE" and it["_feed_entry"].get("municipal") == "OSLO"]
+            if it["_feed_entry"]["status"] == "ACTIVE" and it["_feed_entry"].get("municipal") in CITIES]
     with cf.ThreadPoolExecutor(16) as ex:
         ads = list(ex.map(lambda it: fetch_ad(token, it["url"]), oslo))
     fetched = {it["_feed_entry"]["uuid"]: ad for it, ad in zip(oslo, ads)}
@@ -100,7 +101,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"updated": date.today().isoformat(), "jobs": jobs},
                               ensure_ascii=False, indent=1))
-    print(f"{len(state)} live Oslo ads, {len(jobs)} youth jobs -> {OUT}")
+    print(f"{len(state)} live ads, {len(jobs)} youth jobs -> {OUT}")
 
 
 if __name__ == "__main__":

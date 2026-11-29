@@ -21,6 +21,22 @@ def apply_events(state, events):
     return state
 
 
+EN_WORDS = re.compile(r"\b(the|and|you|we|our|with|your|will|are|is|to|of)\b", re.I)
+NO_WORDS = re.compile(r"\b(og|du|vi|med|som|har|til|er|det|en|i|på)\b", re.I)
+
+
+def _lang(ad):
+    text = f"{ad.get('title') or ''} {plain_text(ad.get('description'))}"[:2000]
+    en, no = len(EN_WORDS.findall(text)), len(NO_WORDS.findall(text))
+    return "en" if en >= 6 and en > no * 1.5 else "no"
+
+
+def _city(ad):
+    locs = ad.get("workLocations") or []
+    m = (locs[0].get("municipal") or locs[0].get("city") or "") if locs else ""
+    return m.title()
+
+
 def _area(ad):
     locs = ad.get("workLocations") or []
     city = (locs[0].get("city") if locs else None) or "Oslo"
@@ -55,14 +71,17 @@ def _details(ad):
 
 
 def to_job(ad):
+    lang = _lang(ad)
     text = f"{ad.get('title') or ''} {plain_text(ad.get('description'))}"
     return {
         "id": ad["uuid"],
         "title": ad.get("title") or "",
-        "short": short_title(ad),
+        "short": short_title({"title": ad.get("title")} if lang == "en" else ad),
         "cat": category(ad),
         "employer": (ad.get("employer") or {}).get("name") or "",
         "area": _area(ad),
+        "city": _city(ad),
+        "lang": lang,
         "type": job_type(ad),
         "under18": bool(UNDER18.search(text)),
         "deadline": ad.get("applicationDue") or "",

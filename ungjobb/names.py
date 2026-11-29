@@ -48,6 +48,8 @@ def short_title(ad):
     if m:
         title = m.group(1)
     cut = re.split(r"\s*[!?|–]\s*|\s+-\s+", title)[0].strip() or title
+    if len(cut) > 45:
+        cut = cut[:44].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
     return _cap(cut)
 
 

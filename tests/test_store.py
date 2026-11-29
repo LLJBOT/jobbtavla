@@ -42,8 +42,8 @@ def test_build_jobs_keeps_only_youth_fit_newest_first():
 
 def test_to_job_has_no_contact_details_and_expected_keys():
     job = to_job(ADS["butikk20"])
-    assert set(job) == {"id", "title", "short", "cat", "employer", "area", "type", "under18",
-                        "deadline", "published", "link", "details"}
+    assert set(job) == {"id", "title", "short", "cat", "employer", "area", "city", "lang", "type",
+                        "under18", "deadline", "published", "link", "details"}
     assert set(job["details"]) == {"summary", "percent", "engagement", "start", "positions"}
     assert job["short"] and job["cat"]
     assert "@" not in json.dumps(job)
@@ -113,3 +113,24 @@ def test_details_percent_engagement_start_positions():
 def test_job_has_no_street_address():
     ad = dict(ADS["butikk20"], workLocations=[{"address": "Storgata 1", "postalCode": "0155", "city": "OSLO"}])
     assert "Storgata" not in json.dumps(to_job(ad))
+
+
+def test_city_comes_from_municipality():
+    loc = [{"city": "BERGEN", "municipal": "BERGEN", "postalCode": "5003"}]
+    assert to_job(dict(ADS["butikk20"], workLocations=loc))["city"] == "Bergen"
+    assert to_job(dict(ADS["butikk20"], workLocations=[]))["city"] == ""
+
+
+def test_language_detection():
+    en = dict(ADS["butikk20"], title="F&B team member",
+              description="<p>We are looking for a friendly team member who will join our team and help our guests with their orders. You will work with the best people in the city.</p>")
+    no = dict(ADS["butikk20"], description="<p>Vi søker en blid medarbeider som har lyst til å jobbe med oss i butikken. Du er en del av et hyggelig team og det er gøy.</p>")
+    assert to_job(en)["lang"] == "en"
+    assert to_job(no)["lang"] == "no"
+    assert to_job(dict(ADS["butikk20"], description=None))["lang"] == "no"
+
+
+def test_english_ad_keeps_its_english_headline_as_short_name():
+    ad = dict(ADS["butikk20"], title="Bagel Enthusiast Wanted - Join Emmas Bagels in Oslo", jobtitle="Bakeriarbeider",
+              description="<p>We are looking for a happy person who will join our team. You will bake with us and our guests are the best.</p>")
+    assert to_job(ad)["short"] == "Bagel Enthusiast Wanted"

@@ -72,6 +72,7 @@ def test_plain_text_strips_tags_and_handles_none():
     "Webredaktør - Bertel O. Steen",
     "Product Designer Intern, Summer 2027",
     "Tannhelsesekretær søkes til fast stilling",
+    "Taxisjåfør",
 ])
 def test_qualified_part_time_titles_are_not_youth_fit(title):
     assert not is_youth_fit({"title": title, "extent": "Deltid", "description": ""})
@@ -100,3 +101,18 @@ def test_student_word_in_fulltime_ad_body_is_not_a_signal():
 ])
 def test_compound_and_english_professional_titles_are_not_youth_fit(title):
     assert not is_youth_fit({"title": title, "extent": "Deltid", "description": ""})
+
+
+def test_nav_jobtitle_is_also_checked_for_exclusions():
+    ad = {"title": "Vi søker etter en fleksibel sjåfører med provisjon lønn etteravtale !",
+          "jobtitle": "Taxisjåfør", "extent": "Deltid", "description": ""}
+    assert not is_youth_fit(ad)
+
+
+@pytest.mark.parametrize("title,jobtitle", [
+    ("Domino's Kokstad jakter på flere pizzaentusiaster!", "Sjåfører og skiftledere"),
+    ("Barnehageassistent", "Pedagogisk medarbeider"),
+    ("På jakt etter en deltidsjobb ved siden av studier? Bli med på laget", "Kunderådgiver"),
+])
+def test_broad_nav_jobtitles_do_not_exclude_entry_jobs(title, jobtitle):
+    assert is_youth_fit({"title": title, "jobtitle": jobtitle, "extent": "Deltid", "description": ""})

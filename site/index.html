@@ -154,6 +154,18 @@ footer a{font-weight:700}
   .u18sheet{padding:28px 20px 22px}
 }
 @media(prefers-reduced-motion:reduce){.note,.note:hover{transform:none}}
+
+[hidden]{display:none!important}
+/* city picker + language switch */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.cities{display:flex;gap:0;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
+.cities button{min-height:38px;padding:0 14px;border:0;border-right:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px;cursor:pointer}
+.cities button:last-child{border-right:0}
+.cities button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.langbtn{min-height:38px;padding:0 4px;border:0;background:none;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#enline .chip[aria-pressed=true]{background:var(--sommerjobb);color:var(--ink)}
+#enline .chip{white-space:normal;text-align:left;padding:6px 14px}
+@media(max-width:700px){.cities button{padding:0 11px;font-size:14px}#enline{flex-wrap:wrap;padding-right:12px}#enline .chip{flex:1 1 100%;min-height:44px}}
 </style>
 </head>
 <body>
@@ -162,54 +174,61 @@ footer a{font-weight:700}
  <header class="sheet head">
   <span class="pin" aria-hidden="true"></span>
   <div>
+   <div class="topbar">
+    <div class="cities" id="cities" role="group" aria-label="By / City">
+     <button data-city="Oslo" aria-pressed="true">Oslo</button>
+     <button data-city="Bergen" aria-pressed="false">Bergen</button>
+     <button data-city="Trondheim" aria-pressed="false">Trondheim</button>
+    </div>
+    <button class="langbtn" id="langbtn" lang="en">English</button>
+   </div>
    <h1>Jobbtavla</h1>
-   <p class="lede">Deltid, ekstrahjelp og sommerjobb for unge i Oslo. Nye lapper hver morgen.</p>
+   <p class="lede" id="lede"></p>
   </div>
   <ul class="tally">
-   <li><span class="row0"><b id="nAll">–</b><span>jobber på tavla nå</span></span></li>
-   <li><button id="fNew" aria-pressed="false"><b id="nNew">–</b><span>nye siste 3 dager</span></button></li>
-   <li><button id="fSoon" aria-pressed="false"><b id="nSoon">–</b><span>har frist innen 7 dager</span></button></li>
+   <li><span class="row0"><b id="nAll">–</b><span data-t="tAll"></span></span></li>
+   <li><button id="fNew" aria-pressed="false"><b id="nNew">–</b><span data-t="tNew"></span></button></li>
+   <li><button id="fSoon" aria-pressed="false"><b id="nSoon">–</b><span data-t="tSoon"></span></button></li>
   </ul>
  </header>
 
- <section class="sheet controls" aria-label="Filtrer jobbene">
-  <div class="line" id="tabs" role="group" aria-label="Jobbtype">
-   <small>Type</small>
-   <button class="chip" data-type="" aria-pressed="true">Alle</button>
-   <button class="chip" data-type="deltid" aria-pressed="false"><span class="sw" style="background:var(--deltid)"></span>Deltid</button>
-   <button class="chip" data-type="ekstrahjelp" aria-pressed="false"><span class="sw" style="background:var(--ekstrahjelp)"></span>Ekstrahjelp</button>
-   <button class="chip" data-type="vikar" aria-pressed="false"><span class="sw" style="background:var(--vikar)"></span>Vikar</button>
-   <button class="chip" data-type="sommerjobb" aria-pressed="false"><span class="sw" style="background:var(--sommerjobb)"></span>Sommer</button>
+ <section class="sheet controls" id="controls">
+  <div class="line" id="enline" hidden>
+   <button class="chip" id="enOnly" aria-pressed="true"></button>
   </div>
-  <div class="line" id="cats" role="group" aria-label="Arbeidsplass"></div>
-  <div class="line"><input class="search" id="q" type="search" placeholder="Søk etter kafé, Kiwi, barnehage …" aria-label="Søk i jobbene"></div>
-  <div class="status"><span id="count" aria-live="polite">Henter jobber …</span><button class="reset" id="reset" hidden>Vis alle igjen</button></div>
+  <div class="line" id="tabs" role="group">
+   <small data-t="lType"></small>
+   <button class="chip" data-type="" aria-pressed="true" data-t="all"></button>
+   <button class="chip" data-type="deltid" aria-pressed="false"><span class="sw" style="background:var(--deltid)"></span><span data-t="deltid"></span></button>
+   <button class="chip" data-type="ekstrahjelp" aria-pressed="false"><span class="sw" style="background:var(--ekstrahjelp)"></span><span data-t="ekstrahjelp"></span></button>
+   <button class="chip" data-type="vikar" aria-pressed="false"><span class="sw" style="background:var(--vikar)"></span><span data-t="vikarShort"></span></button>
+   <button class="chip" data-type="sommerjobb" aria-pressed="false"><span class="sw" style="background:var(--sommerjobb)"></span><span data-t="sommerShort"></span></button>
+  </div>
+  <div class="line" id="cats" role="group"></div>
+  <div class="line"><input class="search" id="q" type="search"></div>
+  <div class="status"><span id="count" aria-live="polite"></span><button class="reset" id="reset" hidden data-t="reset"></button></div>
  </section>
 
  <ul class="board" id="rows"></ul>
- <button class="more" id="more" hidden>Vis flere lapper</button>
+ <button class="more" id="more" hidden data-t="more"></button>
 
  <div class="sheet finn">
-  <span>Flere deltidsjobber ligger på Finn.</span>
-  <a href="https://www.finn.no/job/search?extent=3942&amp;location=1.20001.20061" target="_blank" rel="noopener" data-track="finn-lenke" data-title="Finn">Se deltidsjobber i Oslo på Finn</a>
-  <a href="#under18">Er du under 18?</a>
+  <span data-t="finnLead"></span>
+  <a id="finn" href="#" target="_blank" rel="noopener" data-track="finn-lenke"></a>
+  <a href="#under18" data-t="u18Link"></a>
  </div>
 
  <section class="sheet u18sheet" id="under18" aria-labelledby="u">
   <span class="pin" aria-hidden="true"></span>
-  <h2 class="big" id="u">Under 18?</h2>
-  <p class="intro">De fleste jobbene for 15–17-åringer blir aldri lagt ut på nett. Disse stedene har vist at de ansetter unge, og hvert av dem har en kilde du kan sjekke selv.</p>
+  <h2 class="big" id="u" data-t="u18Title"></h2>
+  <p class="intro" data-t="u18Intro"></p>
   <ul class="places" id="places"></ul>
-  <h3 style="margin:0 0 8px;font-size:21px;font-weight:800">Slik øker du sjansen</h3>
-  <ul class="tips">
-   <li>Fortell alle at du ser etter jobb: naboer, trenere, foreldrene til venner. Det er slik de fleste unge får sin første jobb.</li>
-   <li>Gå innom butikker og kafeer når det er rolig, gjerne tidlig på dagen, og spør etter lederen. Ha en kort CV med deg.</li>
-   <li>Søk sommerjobb i bydelen din i februar og mars. Fristene kommer tidlig.</li>
-   <li>Mange butikker krever 18 år fordi du må kunne selge alkohol og tobakk. Se heller etter kafé, fastfood, fornøyelsespark og kommunen.</li>
-  </ul>
+  <p class="intro" id="u18local" hidden></p>
+  <h3 style="margin:0 0 8px;font-size:21px;font-weight:800" data-t="tipsTitle"></h3>
+  <ul class="tips" id="tips"></ul>
  </section>
 
- <footer id="credit">Stillingsdata fra <a href="https://arbeidsplassen.nav.no">arbeidsplassen.no (NAV)</a>, CC BY 4.0. Vi viser bare et utvalg som passer for unge, og hver jobb lenker til den opprinnelige annonsen. Vi teller besøk anonymt med GoatCounter, uten cookies.</footer>
+ <footer id="credit"></footer>
 </div>
 
 <dialog id="dlg" aria-labelledby="dTitle"><div class="card" id="card"></div></dialog>
@@ -221,13 +240,75 @@ const GC_CODE='jobbtavla';
 if(GC_CODE){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;document.head.appendChild(g)}
 const track=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=[['butikk','Butikk'],['mat','Mat og kafé'],['barn','Barn og skole'],['omsorg','Omsorg og assistent'],['kultur','Kultur og media'],['annet','Annet']];
-const TYPE={deltid:'Deltid',ekstrahjelp:'Ekstrahjelp',vikar:'Tilkallingsvikar',sommerjobb:'Sommerjobb'};
-const MONTHS=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const FINN={
+  Oslo:'https://www.finn.no/job/search?extent=3942&location=1.20001.20061',
+  Bergen:'https://www.finn.no/job/search?extent=3942&location=2.20001.22046.20220',
+  Trondheim:'https://www.finn.no/job/search?extent=3942&location=2.20001.20016.20318'};
+
+const T={
+ no:{
+  lede:c=>`Deltid, ekstrahjelp og sommerjobb for unge i ${c}. Nye lapper hver morgen.`,
+  tAll:'jobber på tavla nå',tNew:'nye siste 3 dager',tSoon:'har frist innen 7 dager',shown:' – vises nå',
+  lType:'Type',lPlace:'Arbeidsplass',all:'Alle',deltid:'Deltid',ekstrahjelp:'Ekstrahjelp',vikar:'Tilkallingsvikar',vikarShort:'Vikar',sommerjobb:'Sommerjobb',sommerShort:'Sommer',
+  cats:{butikk:'Butikk',mat:'Mat og kafé',barn:'Barn og skole',omsorg:'Omsorg og assistent',kultur:'Kultur og media',annet:'Annet'},
+  search:'Søk etter kafé, Kiwi, barnehage …',reset:'Vis alle igjen',more:'Vis flere lapper',
+  idle:'Nyeste lapper først. Trykk på en lapp for å lese mer.',showing:(a,b)=>`Viser ${a} av ${b} jobber`,
+  empty:'Ingen lapper passer. Trykk «Vis alle igjen» eller prøv et annet søkeord.',emptyAll:'Tavla er tom akkurat nå. Prøv igjen i morgen.',
+  frist:'Frist',asap:{},u18ok:'Under 18 OK',stampNew:'NY',stampSoon:'SNART FRIST',
+  fStilling:'Stilling',fAns:'Ansettelse',fStart:'Oppstart',fDue:'Søknadsfrist',fPos:'Antall stillinger',
+  adName:'Annonsen heter',apply:'Les annonsen og søk på NAV',applyNote:'Du søker direkte hos arbeidsgiveren via NAV. Jobbtavla ser ikke søknaden din.',close:'Lukk',
+  finnLead:'Flere deltidsjobber ligger på Finn.',finnLink:c=>`Se deltidsjobber i ${c} på Finn`,u18Link:'Er du under 18?',
+  u18Title:'Under 18?',u18Intro:'De fleste jobbene for 15–17-åringer blir aldri lagt ut på nett. Disse stedene har vist at de ansetter unge, og hvert av dem har en kilde du kan sjekke selv.',
+  u18Local:c=>`Vi jobber med en egen liste for ${c}. Kjedene over ansetter unge over hele landet.`,
+  from:a=>`Fra ${a} år`,checkAge:'Sjekk alder',source:'Kilde',
+  tipsTitle:'Slik øker du sjansen',
+  tips:['Fortell alle at du ser etter jobb: naboer, trenere, foreldrene til venner. Det er slik de fleste unge får sin første jobb.',
+        'Gå innom butikker og kafeer når det er rolig, gjerne tidlig på dagen, og spør etter lederen. Ha en kort CV med deg.',
+        'Søk sommerjobb i bydelen eller kommunen din i februar og mars. Fristene kommer tidlig.',
+        'Mange butikker krever 18 år fordi du må kunne selge alkohol og tobakk. Se heller etter kafé, fastfood, fornøyelsespark og kommunen.'],
+  credit:'Stillingsdata fra <a href="https://arbeidsplassen.nav.no">arbeidsplassen.no (NAV)</a>, CC BY 4.0. Vi viser bare et utvalg som passer for unge, og hver jobb lenker til den opprinnelige annonsen. Vi teller besøk anonymt med GoatCounter, uten cookies.',
+  updated:d=>` Oppdatert ${d}.`,
+  months:['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'],
+  langBtn:'English',loadFail:'Fant ikke jobblisten akkurat nå. Last inn siden på nytt om litt.'},
+ en:{
+  lede:c=>`Part-time, extra help and summer jobs for young people in ${c}. New notes every morning.`,
+  tAll:'jobs on the board now',tNew:'new in the last 3 days',tSoon:'deadline within 7 days',shown:' – showing',
+  lType:'Type',lPlace:'Workplace',all:'All',deltid:'Part-time',ekstrahjelp:'Extra help',vikar:'On-call temp',vikarShort:'On-call',sommerjobb:'Summer job',sommerShort:'Summer',
+  cats:{butikk:'Shops',mat:'Food and cafés',barn:'Kids and schools',omsorg:'Care and assistance',kultur:'Culture and media',annet:'Other'},
+  search:'Search for café, bakery, guide …',reset:'Show everything again',more:'Show more notes',
+  idle:'Newest notes first. Tap a note to read more.',showing:(a,b)=>`Showing ${a} of ${b} jobs`,
+  empty:'No notes match. Tap "Show everything again" or try another word.',emptyAll:'The board is empty right now. Try again tomorrow.',
+  frist:'Deadline',asap:{'snarest':'As soon as possible','fortløpende':'Rolling','snarest mulig':'As soon as possible'},u18ok:'Under 18 OK',stampNew:'NEW',stampSoon:'CLOSING SOON',
+  fStilling:'Position',fAns:'Employment',fStart:'Start',fDue:'Deadline',fPos:'Openings',
+  adName:'Original ad title',apply:'Read the ad and apply on NAV',applyNote:'You apply directly to the employer through NAV (Norway\'s job service). Jobbtavla never sees your application.',close:'Close',
+  finnLead:'More part-time jobs are listed on Finn (in Norwegian).',finnLink:c=>`See part-time jobs in ${c} on Finn`,u18Link:'Under 18?',
+  u18Title:'Under 18?',u18Intro:'Most jobs for 15–17-year-olds are never posted online. These places have shown that they hire young people, and each has a source you can check.',
+  u18Local:c=>`We're working on a list for ${c}. The chains above hire young people all over Norway.`,
+  from:a=>`From age ${a}`,checkAge:'Check age',source:'Source',
+  tipsTitle:'How to improve your chances',
+  tips:['Tell everyone you\'re looking for work: neighbours, coaches, your friends\' parents. That\'s how most young people get their first job.',
+        'Walk into shops and cafés when it\'s quiet, ideally early in the day, and ask for the manager. Bring a short CV.',
+        'Apply for summer jobs through your district or municipality in February and March. Deadlines come early.',
+        'Many shops require you to be 18 because you have to sell alcohol and tobacco. Try cafés, fast food, amusement parks and the municipality instead.'],
+  credit:'Job data from <a href="https://arbeidsplassen.nav.no">arbeidsplassen.no (NAV)</a>, CC BY 4.0. We only show a selection that suits young people, and every job links to the original ad. We count visits anonymously with GoatCounter, without cookies.',
+  updated:d=>` Updated ${d}.`,
+  months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+  langBtn:'Norsk',loadFail:'Couldn\'t load the job list right now. Reload the page in a little while.',
+  enOnly:(n,m)=>`Showing only ads written in English (${n}). Tap to also see the ${m} in Norwegian.`,enAll:n=>`Showing all ads, ${n} of them in Norwegian. Tap to show only English ads.`,
+  enEmpty:(c,n)=>`No ads written in English in ${c} right now. Tap the button above to see all ${n} jobs – many employers accept English speakers.`}
+};
+
+const TYPES=['deltid','ekstrahjelp','vikar','sommerjobb'];
+const CATS=['butikk','mat','barn','omsorg','kultur','annet'];
 const PAGE=24,DAY=864e5;
 const $=id=>document.getElementById(id);
-let jobs=[],shown=PAGE;
-const f={type:'',cat:'',q:'',isNew:false,soon:false};
+let jobs=[],places=[],updated='',shown=PAGE;
+let L=store.get('jt-lang','no')==='en'?'en':'no';
+let CITY=['Oslo','Bergen','Trondheim'].includes(store.get('jt-city','Oslo'))?store.get('jt-city','Oslo'):'Oslo';
+const f={type:'',cat:'',q:'',isNew:false,soon:false,enOnly:true};
+const t=k=>T[L][k];
 
 function parse(d){
   if(!d) return null;
@@ -236,13 +317,16 @@ function parse(d){
   return null;
 }
 function fmt(d,raw){
-  if(!d) return raw||'se annonsen';
-  return `${d.getDate()}. ${MONTHS[d.getMonth()]}${d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}`;
+  if(!d){const r=(raw||'').trim();return t('asap')[r.toLowerCase()]||r||(L==='en'?'see the ad':'se annonsen')}
+  const M=t('months');
+  return L==='en'?`${d.getDate()} ${M[d.getMonth()]}${d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}`
+                 :`${d.getDate()}. ${M[d.getMonth()]}${d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}`;
 }
 const today=new Date();today.setHours(0,0,0,0);
-// each note hangs at its own small angle, the same every visit
 const tilt=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))|0;return ((Math.abs(h)%31)-15)/10};
 
+// jobs in the chosen city (and, in English mode with the switch on, only English ads)
+const pool=()=>jobs.filter(j=>j.city===CITY&&(L!=='en'||!f.enOnly||j.lang==='en'));
 function match(j,skip){
   return (skip==='type'||!f.type||j.type===f.type)
    &&(skip==='cat'||!f.cat||j.cat===f.cat)
@@ -250,80 +334,113 @@ function match(j,skip){
    &&(!f.q||j.hay.includes(f.q));
 }
 
+function applyStatic(){
+  document.documentElement.lang=L==='en'?'en':'nb';
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
+  $('lede').textContent=t('lede')(CITY);
+  $('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));
+  $('langbtn').textContent=t('langBtn');$('langbtn').lang=L==='en'?'nb':'en';
+  $('finn').href=FINN[CITY];$('finn').textContent=t('finnLink')(CITY);$('finn').dataset.title='Finn '+CITY;
+  $('tips').innerHTML=t('tips').map(x=>`<li>${esc(x)}</li>`).join('');
+  $('credit').innerHTML=t('credit')+(updated?esc(t('updated')(fmt(parse(updated),updated))):'');
+  document.querySelectorAll('#cities button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.city===CITY)));
+  $('enline').hidden=L!=='en';
+  renderPlaces();
+}
+
 function render(){
-  const list=jobs.filter(j=>match(j));
-  $('cats').innerHTML='<small>Arbeidsplass</small>'+CATS.map(([id,name])=>{
-    const n=jobs.filter(j=>j.cat===id&&match(j,'cat')).length;
-    return `<button class="chip" data-cat="${id}" aria-pressed="${f.cat===id}">${esc(name)} <i>${n}</i></button>`;
+  const base=pool(),list=base.filter(j=>match(j));
+  $('nAll').textContent=base.length;
+  $('nNew').textContent=base.filter(j=>j.isNew).length;
+  $('nSoon').textContent=base.filter(j=>j.soon).length;
+  if(L==='en'){
+    const all=jobs.filter(j=>j.city===CITY),en=all.filter(j=>j.lang==='en').length;
+    $('enOnly').setAttribute('aria-pressed',String(f.enOnly));
+    $('enOnly').textContent=f.enOnly?T.en.enOnly(en,all.length-en):T.en.enAll(all.length-en);
+  }
+  $('cats').innerHTML=`<small>${esc(t('lPlace'))}</small>`+CATS.map(id=>{
+    const n=base.filter(j=>j.cat===id&&match(j,'cat')).length;
+    return `<button class="chip" data-cat="${id}" aria-pressed="${f.cat===id}">${esc(t('cats')[id])} <i>${n}</i></button>`;
   }).join('');
   $('rows').innerHTML=list.slice(0,shown).map(j=>`
    <li><button class="note ${esc(j.type)}" style="--r:${tilt(j.id)}deg" data-id="${esc(j.id)}" aria-haspopup="dialog">
-    <span class="kind">${esc(TYPE[j.type])}</span>
-    ${j.isNew?'<span class="stamp">NY</span>':j.soon?'<span class="stamp soon">SNART FRIST</span>':''}
+    <span class="kind">${esc(t(j.type))}</span>
+    ${j.isNew?`<span class="stamp">${t('stampNew')}</span>`:j.soon?`<span class="stamp soon">${t('stampSoon')}</span>`:''}
     <h3${j.short.length>20||j.short.split(' ').some(w=>w.length>18)?' class="long"':''}>${esc(j.short)}</h3>
     <span class="emp">${esc(j.employer.split(',')[0])}</span>
-    <span class="foot"><span>Frist <b>${esc(fmt(j.due,j.deadline))}</b></span>${j.under18?'<span class="u18">Under 18 OK</span>':''}</span>
+    <span class="foot"><span>${t('frist')} <b>${esc(fmt(j.due,j.deadline))}</b></span>${j.under18?`<span class="u18">${t('u18ok')}</span>`:''}</span>
    </button></li>`).join('');
-  if(!jobs.length) $('rows').innerHTML='<li class="empty">Tavla er tom akkurat nå. Prøv igjen i morgen.</li>';
-  else if(!list.length) $('rows').innerHTML='<li class="empty">Ingen lapper passer. Trykk «Vis alle igjen» eller prøv et annet søkeord.</li>';
+  if(!base.length&&L==='en'&&f.enOnly) $('rows').innerHTML=`<li class="empty">${esc(T.en.enEmpty(CITY,jobs.filter(j=>j.city===CITY).length))}</li>`;
+  else if(!base.length) $('rows').innerHTML=`<li class="empty">${esc(t('emptyAll'))}</li>`;
+  else if(!list.length) $('rows').innerHTML=`<li class="empty">${esc(t('empty'))}</li>`;
   $('more').hidden=list.length<=shown;
   const active=f.type||f.cat||f.q||f.isNew||f.soon;
   $('reset').hidden=!active;
-  $('count').textContent=active?`Viser ${list.length} av ${jobs.length} jobber`:'Nyeste lapper først. Trykk på en lapp for å lese mer.';
+  $('count').textContent=active?t('showing')(list.length,base.length):t('idle');
+  ['fNew','fSoon'].forEach(id=>{const on=$(id).getAttribute('aria-pressed')==='true';$(id).querySelector('span').textContent=t(id==='fNew'?'tNew':'tSoon')+(on?t('shown'):'')});
+}
+
+function renderPlaces(){
+  const list=places.filter(p=>p.city==='alle'||p.city===CITY);
+  $('places').innerHTML=list.map(p=>`
+   <li>
+    <div><h3>${esc(p.name)}</h3><span class="k">${esc(L==='en'&&p.kindEn?p.kindEn:p.kind)}</span></div>
+    <span class="age">${p.minAge?esc(t('from')(p.minAge)):esc(t('checkAge'))}</span>
+    <p>${esc(L==='en'&&p.howToApplyEn?p.howToApplyEn:p.howToApply)} ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" target="_blank" rel="noopener" data-track="under18-kilde" data-title="${esc(p.name)}">${esc(t('source'))}</a>`:''}</p>
+   </li>`).join('');
+  const local=places.some(p=>p.city===CITY);
+  $('u18local').hidden=local;$('u18local').textContent=local?'':t('u18Local')(CITY);
 }
 
 function openJob(j){
   const d=j.details||{},start=parse(d.start);
-  const facts=[['Stilling',d.percent||TYPE[j.type]],['Ansettelse',d.engagement],['Oppstart',start?fmt(start):d.start],
-    ['Søknadsfrist',fmt(j.due,j.deadline)],['Antall stillinger',d.positions]].filter(x=>x[1]);
+  const facts=[[t('fStilling'),d.percent||t(j.type)],[t('fAns'),d.engagement],[t('fStart'),start?fmt(start):d.start],
+    [t('fDue'),fmt(j.due,j.deadline)],[t('fPos'),d.positions]].filter(x=>x[1]);
   $('card').innerHTML=`
-   <button class="close" id="dClose" aria-label="Lukk">×</button>
-   <span class="kind" style="background:var(--${esc(j.type)})">${esc(TYPE[j.type])}</span>
+   <button class="close" id="dClose" aria-label="${esc(t('close'))}">×</button>
+   <span class="kind" style="background:var(--${esc(j.type)})">${esc(t(j.type))}</span>
    <h2 id="dTitle">${esc(j.short)}</h2>
    <div class="emp">${esc(j.employer)}</div>
-   <p class="orig">Annonsen heter: «${esc(j.title)}»</p>
-   ${d.summary?`<p class="sum">${esc(d.summary)}</p>`:''}
+   <p class="orig">${esc(t('adName'))}: «${esc(j.title)}»</p>
+   ${d.summary?`<p class="sum" lang="${j.lang==='en'?'en':'nb'}">${esc(d.summary)}</p>`:''}
    <dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-   <a class="apply" href="${esc(j.link)}" target="_blank" rel="noopener" data-track="sok-nav" data-title="${esc(j.cat+' / '+j.type)}">Les annonsen og søk på NAV</a>
-   <p class="note2">Du søker direkte hos arbeidsgiveren via NAV. Jobbtavla ser ikke søknaden din.</p>`;
+   <a class="apply" href="${esc(j.link)}" target="_blank" rel="noopener" data-track="sok-nav" data-title="${esc(j.city+' / '+j.cat+' / '+j.type)}">${esc(t('apply'))}</a>
+   <p class="note2">${esc(t('applyNote'))}</p>`;
   $('dClose').addEventListener('click',()=>$('dlg').close());
   $('dlg').showModal();
-  track('apne-jobb',`${j.cat} / ${j.type}`);
+  track('apne-jobb',`${j.city} / ${j.cat} / ${j.type}`);
 }
 
-function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===val)))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.type=b.dataset.type;setPressed('#tabs .chip','type',f.type);shown=PAGE;render()});
+function resetFilters(){Object.assign(f,{type:'',cat:'',q:'',isNew:false,soon:false});$('q').value='';
+  document.querySelectorAll('#tabs .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type==='')));
+  $('fNew').setAttribute('aria-pressed','false');$('fSoon').setAttribute('aria-pressed','false');shown=PAGE}
+
+$('cities').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.city===CITY)return;CITY=b.dataset.city;store.set('jt-city',CITY);resetFilters();applyStatic();render();track('by',CITY)});
+$('langbtn').addEventListener('click',()=>{L=L==='en'?'no':'en';store.set('jt-lang',L);f.enOnly=true;resetFilters();applyStatic();render();track('sprak',L)});
+$('enOnly').addEventListener('click',()=>{f.enOnly=!f.enOnly;shown=PAGE;render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.type=b.dataset.type;document.querySelectorAll('#tabs .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));shown=PAGE;render()});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.cat=f.cat===b.dataset.cat?'':b.dataset.cat;shown=PAGE;render()});
 $('fNew').addEventListener('click',()=>{f.isNew=!f.isNew;$('fNew').setAttribute('aria-pressed',f.isNew);shown=PAGE;render()});
 $('fSoon').addEventListener('click',()=>{f.soon=!f.soon;$('fSoon').setAttribute('aria-pressed',f.soon);shown=PAGE;render()});
 $('q').addEventListener('input',()=>{f.q=$('q').value.trim().toLowerCase();shown=PAGE;render()});
 $('more').addEventListener('click',()=>{shown+=PAGE;render()});
-$('reset').addEventListener('click',()=>{Object.assign(f,{type:'',cat:'',q:'',isNew:false,soon:false});$('q').value='';setPressed('#tabs .chip','type','');$('fNew').setAttribute('aria-pressed','false');$('fSoon').setAttribute('aria-pressed','false');shown=PAGE;render()});
+$('reset').addEventListener('click',()=>{resetFilters();render()});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('.note');if(!b)return;const j=jobs.find(x=>x.id===b.dataset.id);if(j)openJob(j)});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-track]');if(a)track(a.dataset.track,a.dataset.title||'')});
 
+applyStatic();$('count').textContent=L==='en'?'Loading jobs …':'Henter jobber …';
 fetch('data/jobs.json').then(r=>r.json()).then(d=>{
   jobs=(d.jobs||[]).map(j=>{
     const pub=parse(j.published),due=parse(j.deadline);
-    return {...j,due,isNew:!!pub&&today-pub<=3*DAY,soon:!!due&&due-today<=7*DAY,
-      hay:[j.short,j.title,j.employer,TYPE[j.type],(CATS.find(c=>c[0]===j.cat)||[])[1]].join(' ').toLowerCase()};
+    return {...j,city:j.city||'Oslo',lang:j.lang||'no',due,isNew:!!pub&&today-pub<=3*DAY,soon:!!due&&due-today<=7*DAY,
+      hay:[j.short,j.title,j.employer,T.no[j.type],T.en[j.type],T.no.cats[j.cat],T.en.cats[j.cat]].join(' ').toLowerCase()};
   });
-  $('nAll').textContent=jobs.length;
-  $('nNew').textContent=jobs.filter(j=>j.isNew).length;
-  $('nSoon').textContent=jobs.filter(j=>j.soon).length;
-  if(d.updated){const u=parse(d.updated);$('credit').insertAdjacentText('beforeend',` Oppdatert ${fmt(u,d.updated)}.`)}
-  render();
-}).catch(()=>{$('count').textContent='Fant ikke jobblisten akkurat nå. Last inn siden på nytt om litt.'});
+  updated=d.updated||'';
+  applyStatic();render();
+}).catch(()=>{$('count').textContent=t('loadFail')});
 
-fetch('data/under18.json').then(r=>r.json()).then(list=>{
-  $('places').innerHTML=list.map(p=>`
-   <li>
-    <div><h3>${esc(p.name)}</h3><span class="k">${esc(p.kind)}</span></div>
-    <span class="age">${p.minAge?'Fra '+esc(p.minAge)+' år':'Sjekk alder'}</span>
-    <p>${esc(p.howToApply)} ${/^https?:\/\//.test(p.source)?`<a href="${esc(p.source)}" target="_blank" rel="noopener" data-track="under18-kilde" data-title="${esc(p.name)}">Kilde</a>`:''}</p>
-   </li>`).join('');
-}).catch(()=>{$('places').textContent='Listen kunne ikke lastes.'});
+fetch('data/under18.json').then(r=>r.json()).then(list=>{places=list;renderPlaces()}).catch(()=>{});
 }
 </script>
 </body>

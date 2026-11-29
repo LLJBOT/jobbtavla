@@ -25,7 +25,7 @@ def test_missing_jobtitle_uses_category_name():
 
 def test_no_jobtitle_no_known_category_cuts_long_title_at_punctuation():
     ad = {"title": "Er du klar for en helt ny start som barnehagemedarbeider? Bli med oss!"}
-    assert short_title(ad) == "Er du klar for en helt ny start som barnehagemedarbeider"
+    assert short_title(ad) == "Er du klar for en helt ny start som…"
     ad = {"title": "Kioskmedarbeider i Jul i Vinterland"}
     assert short_title(ad) == "Kioskmedarbeider i Jul i Vinterland"
 
@@ -60,3 +60,8 @@ def test_all_caps_jobtitle_is_sentence_cased():
 ])
 def test_employer_soker_prefix_is_dropped(title, expected):
     assert short_title({"title": title}) == expected
+
+
+def test_long_fallback_title_is_cut_at_a_word():
+    t = short_title({"title": "Are you looking for meaningful work where you truly make everyday life possible for someone else"})
+    assert len(t) <= 46 and t.endswith("…") and not t[:-1].endswith(" ")

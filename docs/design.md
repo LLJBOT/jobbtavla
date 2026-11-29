@@ -36,3 +36,13 @@ NAV sample: 85 unique Oslo ads in ~2 days, ~10 youth-fit, zero mentioning ages 1
 
 ## Left to the builder
 - Exact keyword lists for youth-fit and under-18, Oslo area mapping, styling, name.
+
+## v2: cities + English (approved 2026-11-29)
+- Cities: Oslo, Bergen, Trondheim (largest by live NAV ads over 6 weeks: 1224 / 549 / 341; Stavanger+Sandnes ~339 is next).
+  Picker on the header sheet, remembered per browser. Each job carries `city`. Daily run fetches all three.
+- Finn links per city (user-verified): Oslo location=1.20001.20061, Bergen 2.20001.22046.20220, Trondheim 2.20001.20016.20318, all extent=3942.
+- Under-18 list: entries tagged `city` ("Oslo" or "alle"); national chains show everywhere, Oslo-only entries only in Oslo,
+  Bergen/Trondheim get a "local list coming" line. English text fields per entry.
+- English mode: "English" switch translates the whole UI. Each job carries `lang` ("en"/"no", detected from the ad text).
+  English mode defaults to English-language ads, with a toggle to also show Norwegian ads, because English youth ads are few (~4 in Oslo).
+- Later (separate design): student tab with internships from NAV + hand-researched company programmes.

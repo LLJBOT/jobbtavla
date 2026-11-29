@@ -7,7 +7,7 @@ TITLE_EXCLUDE = re.compile(
     r"\b(\w*leder|direktør|\w*sjef|\w*sykepleier\w*|\w*lege|\w*ingeniør|\w*rådgiver|"
     r"advokat\w*|\w*utvikler|\w*psykolog|\w*lærer|\w*lektor|\w*pedagog\w*|\w*montør|elektriker|"
     r"research\w*|kokk|\w*terapeuter|\w*markedsfører|radiolog\w*|\w*nemnd\w*|\w*medlem\w*|"
-    r"\w*etterforsk\w*|lege\w*|\w*spesialist|onkolog|engineer|developer|consultant|"
+    r"\w*etterforsk\w*|taxi\w*|drosje\w*|lege\w*|\w*spesialist|onkolog|engineer|developer|consultant|"
     r"professor|\w*redaktør|\w*designer|\w*sekretær|"
     r"helsefagarbeider|vernepleier|miljøterapeut\w*|\w*terapeut|controller|"
     r"regnskapsfører|revisor|tannlege|farmasøyt|jurist|arkitekt|forsker)(e|er|ene)?\b",
@@ -58,6 +58,8 @@ def job_type(ad):
     return "heltid"
 
 
+LICENCE_JOBS = re.compile(r"\b(taxi\w*|drosje\w*)\b", re.I)
+
 # NAV occupation groups (level2) that always need professional training.
 LEVEL2_EXCLUDE = {"Lege", "Sykepleier", "Psykolog", "Tannhelse", "Universitet og høgskole",
                   "Andre ingeniører", "Ingeniør og IT", "Jus", "Spesialsykepleier"}
@@ -69,5 +71,9 @@ def is_youth_fit(ad):
     if occ.get("level2") in LEVEL2_EXCLUDE:
         return False
     if TITLE_EXCLUDE.search(title) or TEXT_EXCLUDE.search(_text(ad)):
+        return False
+    # NAV's own short job title is broad ("skiftledere", "pedagogisk medarbeider"),
+    # so only check it for jobs that need a licence young people don't have.
+    if LICENCE_JOBS.search(ad.get("jobtitle") or ""):
         return False
     return job_type(ad) != "heltid"
