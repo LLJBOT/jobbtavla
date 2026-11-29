@@ -10,13 +10,25 @@ TITLE_EXCLUDE = re.compile(
     r"\w*etterforsk\w*|taxi\w*|drosje\w*|lege\w*|\w*spesialist|onkolog|engineer|developer|consultant|"
     r"professor|\w*redaktør|\w*designer|\w*sekretær|"
     r"helsefagarbeider|vernepleier|miljøterapeut\w*|\w*terapeut|controller|"
-    r"regnskapsfører|revisor|tannlege|farmasøyt|jurist|arkitekt|forsker)(e|er|ene)?\b",
+    r"regnskapsfører|revisor|tannlege|farmasøyt|jurist|arkitekt|forsker|"
+    r"regnskap\w*|saksbehandler|(første|senior|fag)konsulent|lastebil\w*|vogntog\w*|undervisning\w*|"
+    r"hudpleier|makeup|barnevern\w*|personlig trener|experienced|med erfaring)(e|er|ene)?\b",
     re.I,
 )
+# NAV's own job title, for groups that always need training or a heavy licence.
+# (Not the broad list above: NAV calls Domino's jobs "skiftledere".)
+JOBTITLE_EXCLUDE = re.compile(r"\b(taxi\w*|drosje\w*|regnskap\w*|lastebil\w*|hudpleier|"
+                              r"vogntog\w*|undervisning\w*)", re.I)
 # Phrases in the TEXT that mean formal qualifications are required.
 TEXT_EXCLUDE = re.compile(
     r"\b(fagbrev|autorisasjon|mastergrad|bachelorgrad|høyere utdanning|"
-    r"relevant utdanning|fullført utdanning|doktorgrad)\b",
+    r"relevant utdanning|fullført utdanning|doktorgrad|"
+    r"undervisningskompetanse|\d-årig (høgskole|høyskole|utdanning)|"
+    r"(minst|minimum|krav om)\s+\d+\s*(-\s*\d+\s*)?års\s+erfaring|"
+    r"(at least|minimum( of)?)\s+\d+\+?\s+years|\d+\+?\s+years[’']?\s+(of\s+)?experience|"
+    r"looking for (an? )?experienced|"
+    r"(førerkort|sertifikat)\s+(klasse|kategori)\s+(c|ce|c1|d)\b|"
+    r"egen el-?bil|(må|skal) (ha|disponere) egen bil|krav om egen bil)\b",
     re.I,
 )
 # Positive signals. Deliberately NOT "helg" or "vgs" (VG newspaper, nurse rotas).
@@ -58,7 +70,6 @@ def job_type(ad):
     return "heltid"
 
 
-LICENCE_JOBS = re.compile(r"\b(taxi\w*|drosje\w*)\b", re.I)
 
 # NAV occupation groups (level2) that always need professional training.
 LEVEL2_EXCLUDE = {"Lege", "Sykepleier", "Psykolog", "Tannhelse", "Universitet og høgskole",
@@ -74,6 +85,6 @@ def is_youth_fit(ad):
         return False
     # NAV's own short job title is broad ("skiftledere", "pedagogisk medarbeider"),
     # so only check it for jobs that need a licence young people don't have.
-    if LICENCE_JOBS.search(ad.get("jobtitle") or ""):
+    if JOBTITLE_EXCLUDE.search(ad.get("jobtitle") or ""):
         return False
     return job_type(ad) != "heltid"

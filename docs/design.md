@@ -52,6 +52,6 @@ NAV sample: 85 unique Oslo ads in ~2 days, ~10 youth-fit, zero mentioning ages 1
 - Student board: NAV ads anywhere in Norway whose title marks them as internship, trainee/graduate or student job
   (ungjobb/student.py), with kind and field (business, IT, teknikk, helse, annet) and a city picker incl. "Hele Norge".
   Pre-filtered on the feed title so the national scan stays cheap; senior roles and "intern-kontroll/-asjonal" noise excluded.
-- Directory sheet (site/data/programs.json): 15 recurring internship programmes, each with application window,
+- Directory sheet (site/data/programs.json): 14 recurring internship programmes, each with application window,
   who can apply and a verified source. Only a round confirmed open gets a deadline date; others say "usually …".
   Review yearly (August).

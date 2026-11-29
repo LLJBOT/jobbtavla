@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jobbtavla – jobber for unge i Oslo</title>
-<meta name="description" content="Deltid, ekstrahjelp, tilkallingsvikar og sommerjobb for unge i Oslo. Nye jobber fra NAV hver morgen, og en egen guide for deg under 18.">
+<title>Jobbtavla – jobber for unge og studenter</title>
+<meta name="description" content="Deltid, ekstrahjelp, tilkallingsvikar og sommerjobb for unge i Oslo, Bergen og Trondheim, pluss internships for studenter. Nye jobber fra NAV hver morgen.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jobbtavla">
-<meta property="og:title" content="Jobbtavla – jobber for unge i Oslo">
+<meta property="og:title" content="Jobbtavla – jobber for unge og studenter">
 <meta property="og:description" content="Deltid, ekstrahjelp og sommerjobb du faktisk kan få. Nye jobber hver morgen.">
 <meta property="og:url" content="https://lljbot.github.io/jobbtavla/">
 <meta property="og:image" content="https://lljbot.github.io/jobbtavla/og.png">
@@ -60,7 +60,6 @@ h1{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(52px,9vw,104px);lin
 .tally b{font-weight:900;font-stretch:75%;font-size:34px;line-height:1;min-width:2.4ch;font-variant-numeric:tabular-nums}
 .tally span{font-size:16px}
 .tally button[aria-pressed=true]{background:var(--deltid)}
-.tally button[aria-pressed=true] span::after{content:" – vises nå";color:var(--soft)}
 
 /* controls strip */
 .controls{padding:16px 18px;margin-bottom:28px;display:grid;gap:12px;transform:rotate(.25deg)}
@@ -92,6 +91,7 @@ h1{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(52px,9vw,104px);lin
 .stamp.soon{color:var(--ink);border-color:var(--ink);transform:rotate(-4deg)}
 .entag{font-size:12px;font-weight:700;margin:-6px 0 10px;padding:1px 6px;background:rgba(255,255,255,.6)}
 .enwarn{margin:0 0 14px;padding:8px 10px;background:var(--sommerjobb);font-size:14px}
+.stale{max-width:640px;margin:0 auto 22px;padding:12px 16px;background:var(--paper);border-left:4px solid var(--pin);font-weight:600}
 .u18{font-size:13px;font-weight:700;background:rgba(255,255,255,.6);padding:0 5px}
 .more{display:block;margin:34px auto 0;min-height:48px;padding:0 26px;border:0;background:var(--paper);font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 12px -8px rgba(40,25,10,.6)}
 .empty{grid-column:1/-1;padding:26px;background:var(--paper);font-size:17px}
@@ -140,7 +140,6 @@ footer a{font-weight:700}
   .tally li{border-bottom:0}
   .tally button,.tally .row0{flex-direction:column;gap:0;padding:8px 4px 6px 0;height:100%}
   .tally b{font-size:30px}.tally span{font-size:13px;line-height:1.25}
-  .tally button[aria-pressed=true] span::after{content:""}
   .controls{padding:12px 0 12px 12px;gap:10px}
   .line{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:12px}
   .line::-webkit-scrollbar{display:none}
@@ -221,6 +220,7 @@ footer a{font-weight:700}
   <div class="status"><span id="count" aria-live="polite"></span><button class="reset" id="reset" hidden data-t="reset"></button></div>
  </section>
 
+ <p class="stale" id="stale" role="status" hidden></p>
  <ul class="board" id="rows"></ul>
  <button class="more" id="more" hidden data-t="more"></button>
 
@@ -302,7 +302,8 @@ const T={
   credit:'Stillingsdata fra <a href="https://arbeidsplassen.nav.no">arbeidsplassen.no (NAV)</a>, CC BY 4.0. Vi viser bare et utvalg, og hver jobb lenker til den opprinnelige annonsen. Vi teller besøk anonymt med GoatCounter, uten cookies.',
   updated:d=>` Oppdatert ${d}.`,
   months:['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'],
-  langBtn:'English',loadFail:'Fant ikke jobblisten akkurat nå. Last inn siden på nytt om litt.'},
+  langBtn:'English',loadFail:'Fant ikke jobblisten akkurat nå. Last inn siden på nytt om litt.',
+  stale:d=>`Listen ble sist oppdatert ${d}, så noen av jobbene kan være borte. Sjekk annonsen på NAV før du søker.`},
  en:{
   modeUng:'Young people',modeStudent:'Students',allNorway:'All of Norway',inNorway:'Norway',
   lede:c=>`Part-time, extra help and summer jobs for young people in ${c}. New notes every morning.`,
@@ -339,6 +340,7 @@ const T={
   updated:d=>` Updated ${d}.`,
   months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
   langBtn:'Norsk',loadFail:'Couldn\'t load the job list right now. Reload the page in a little while.',
+  stale:d=>`This list was last updated ${d}, so some jobs may be gone. Check the ad on NAV before you apply.`,
   enOnly:(n,m)=>`Showing ${n} where English is enough. Tap to also see the other ${m}, which ask for Norwegian.`,
   enAll:n=>`Showing everything – ${n} ask for Norwegian. Tap to show only those where English is enough.`,
   enTag:'Ad in Norwegian · English OK',enTagLong:'This ad is written in Norwegian, but it says English is fine. Your browser can translate the page.',
@@ -407,7 +409,7 @@ function applyStatic(){
   renderPlaces();renderPrograms();
 }
 
-function render(){
+function render(){showStale();
   const m=M(),base=pool(),list=base.filter(j=>match(j));
   $('nAll').textContent=base.length;
   $('nNew').textContent=base.filter(j=>j.isNew).length;
@@ -514,8 +516,15 @@ $('rows').addEventListener('click',e=>{const b=e.target.closest('.note');if(!b)r
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-track]');if(a)track(a.dataset.track,a.dataset.title||'')});
 
+function showStale(){
+  const u=parse(updated),el=$('stale');
+  el.hidden=!(u&&today-u>2*DAY);
+  if(!el.hidden)el.textContent=t('stale')(fmt(u,updated));
+}
+
 function prep(list){
-  return (list||[]).map(j=>{
+  // Never show an ad whose deadline has passed, even if the nightly update failed.
+  return (list||[]).filter(j=>{const due=parse(j.deadline);return !due||due>=today}).map(j=>{
     const pub=parse(j.published),due=parse(j.deadline);
     return {...j,city:j.city||'Oslo',lang:j.lang||'no',englishOk:j.englishOk??j.lang==='en',due,
       isNew:!!pub&&today-pub<=3*DAY,soon:!!due&&due-today<=7*DAY,

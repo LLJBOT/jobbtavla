@@ -6,7 +6,7 @@ from ungjobb.classify import is_youth_fit, job_type, plain_text
 from ungjobb.names import category, short_title
 
 UNDER18 = re.compile(
-    r"\b(fylt 1[3-7]|fra 1[3-7] år|1[3-7] år eller eldre|under 18|"
+    r"\b(fylt 1[3-7]|fra 1[3-7] år|1[3-7] år eller eldre|"
     r"(er du|du er|for deg|deg som er|søkere)( mellom)? 1[3-7]\s?(-|–|og|til)\s?(1[7-9]|2[0-3]) år)\b", re.I)
 
 
@@ -56,13 +56,13 @@ def _city(ad):
 
 def _area(ad):
     locs = ad.get("workLocations") or []
-    city = (locs[0].get("city") if locs else None) or "Oslo"
+    city = (locs[0].get("city") or locs[0].get("municipal") or "") if locs else ""
     return city.title()
 
 
 EMAIL = re.compile(r"\S+@\S+\.\w+")
 PHONE = re.compile(r"(\+47\s?)?\b\d(?:\s?\d){7}\b")
-PERCENT = re.compile(r"\b(\d{1,3})\s?%")
+PERCENT = re.compile(r"(?<![\d.,])(\d{1,3}(?:[.,]\d+)?)(?:\s?%?\s?[-–]\s?(\d{1,3}))?\s?%")
 
 
 def _summary(ad, limit=300):
@@ -76,11 +76,21 @@ def _summary(ad, limit=300):
     return cut[:end + 1] if end > 60 else cut[:cut.rfind(" ")] + " …"
 
 
+def _percent(text):
+    m = PERCENT.search(text)
+    if not m:
+        return ""
+    low = round(float(m.group(1).replace(",", ".")))
+    high = int(m.group(2)) if m.group(2) else None
+    if not 0 < low <= 100 or (high is not None and not low < high <= 100):
+        return ""
+    return f"{low}–{high} %" if high else f"{low} %"
+
+
 def _details(ad):
-    m = PERCENT.search(f"{ad.get('title') or ''} {plain_text(ad.get('description'))}")
     return {
         "summary": _summary(ad),
-        "percent": f"{m.group(1)} %" if m and 0 < int(m.group(1)) <= 100 else "",
+        "percent": _percent(f"{ad.get('title') or ''} {plain_text(ad.get('description'))}"),
         "engagement": ad.get("engagementtype") or "",
         "start": ad.get("starttime") or "",
         "positions": str(ad.get("positioncount") or ""),

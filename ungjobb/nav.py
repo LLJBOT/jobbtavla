@@ -11,11 +11,12 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
+from ungjobb.guard import fetch_failure_too_high, with_retries
 from ungjobb.store import apply_events, build_jobs
 from ungjobb.student import build_students, plan_student_events, title_looks_student
 
 BASE = "https://pam-stilling-feed.nav.no"
-BACKFILL_DAYS = 42
+BACKFILL_DAYS = 60
 CITIES = {"OSLO", "BERGEN", "TRONDHEIM"}
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "state" / "state.json"
@@ -27,8 +28,11 @@ def _get(url, token=None, headers=None):
     h = dict(headers or {})
     if token:
         h["Authorization"] = f"Bearer {token}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
-        return r.read().decode()
+
+    def once():
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
+            return r.read().decode()
+    return with_retries(once)
 
 
 def public_token():
@@ -94,6 +98,8 @@ def main():
     events, failed = plan_events(latest, fetched)
     s_events, s_failed = plan_student_events(latest, fetched)
     failed += s_failed
+    if fetch_failure_too_high(failed, len(wanted)):
+        sys.exit(f"{failed} of {len(wanted)} ads could not be fetched; not publishing")
     if failed:
         # Keep the old resume point so the failed ads are read again next run.
         print(f"{failed} ads could not be fetched; will retry next run", file=sys.stderr)

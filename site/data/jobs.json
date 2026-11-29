@@ -7,7 +7,7 @@
    "short": "Barnehageassistent",
    "cat": "barn",
    "employer": "NESTWORK",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -30,7 +30,7 @@
    "short": "Renholder (virksomhet /privat)",
    "cat": "butikk",
    "employer": "Trøndervask AS",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -237,7 +237,7 @@
    "short": "Servitør",
    "cat": "mat",
    "employer": "Adecco Norge AS",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -784,29 +784,6 @@
    }
   },
   {
-   "id": "c25ad0c7-941e-4a11-bbb4-f745889c026c",
-   "title": "Tilkallingsvikar til Realfag",
-   "short": "Tilkallingsvikar realfag",
-   "cat": "barn",
-   "employer": "F21 Administrasjonen, Oslo kommune, Utdanningsetaten",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "vikar",
-   "under18": false,
-   "deadline": "2026-12-09T00:00:00",
-   "published": "2026-11-25T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/c25ad0c7-941e-4a11-bbb4-f745889c026c",
-   "details": {
-    "summary": "Er du fleksibel og trives i lærerrollen? Da trenger vi deg! Fyrstikkalleen skole (F21) har behov for flere dyktige tilkallingsvikarer til ulike undervisningsoppdrag. Vi trenger blant annet vikarer med pedagogisk kompetanse innen Realfag.",
-    "percent": "",
-    "engagement": "Engasjement",
-    "start": "",
-    "positions": "1"
-   }
-  },
-  {
    "id": "f0b9f153-a145-45ac-abc6-afa990a4c588",
    "title": "Kvinne i 30-årene søker BPA",
    "short": "BPA assistent",
@@ -881,7 +858,7 @@
    "short": "Journalistvikar",
    "cat": "kultur",
    "employer": "Customer name",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -904,7 +881,7 @@
    "short": "Butikkmedarbeider",
    "cat": "butikk",
    "employer": "Kremmerhuset",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -927,7 +904,7 @@
    "short": "Vil du være med og bygge fremtidens robuste…",
    "cat": "annet",
    "employer": "Atea",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -1088,7 +1065,7 @@
    "short": "Barnehageassistent",
    "cat": "barn",
    "employer": "NESTWORK",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -1306,7 +1283,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/1817ed40-01cb-4d60-9394-385db6204a94",
    "details": {
     "summary": "Bli en del av det grønne vinnerlaget! I KIWI er det kunden som er sjefen, og for å gjøre sjefen fornøyd trenger vi Norges blideste og hyggeligste medarbeidere. Er det deg? Har du også en god porsjon konkurranseinstinkt og «stå-på-vilje»? Da må du lese videre.",
-    "percent": "50 %",
+    "percent": "50–70 %",
     "engagement": "Vikariat",
     "start": "2026-11-24",
     "positions": "1"
@@ -1789,7 +1766,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/1a5470aa-3921-4c5b-88be-5ad264e77a3c",
    "details": {
     "summary": "Vi søker deg med et klokt hode, stort hjerte og en sterk ryggrad.",
-    "percent": "61 %",
+    "percent": "72 %",
     "engagement": "Vikariat",
     "start": "",
     "positions": "1"
@@ -1816,29 +1793,6 @@
     "engagement": "Annet",
     "start": "",
     "positions": "1"
-   }
-  },
-  {
-   "id": "ed2952bd-975e-4346-a99c-37eb34cbe49e",
-   "title": "Tilkallingsvikarer ",
-   "short": "Tilkallingsvikarer",
-   "cat": "barn",
-   "employer": "Bentsebrua skole, Oslo kommune, Utdanningsetaten",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "vikar",
-   "under18": false,
-   "deadline": "2026-12-07T00:00:00",
-   "published": "2026-11-23T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/ed2952bd-975e-4346-a99c-37eb34cbe49e",
-   "details": {
-    "summary": "Våren 2025 åpnet dørene til et fantastisk skoleanlegg - nye Bentsebrua ungdomsskole i Oslo. Skolen ligger i et vakkert område med mye historie, tett på Akerselva i bydel Sagene.",
-    "percent": "",
-    "engagement": "Engasjement",
-    "start": "2026-11-30",
-    "positions": "5"
    }
   },
   {
@@ -2113,29 +2067,6 @@
     "summary": "Ullern helsehus består av mange forskjellige folk. Pasienter, ansatte og pårørende. Det kommer også inn personer som skal gjøre service oppgaver. Vi trenger deg som kan liker å ta ting på sparket og en som er god på logistikk og samtidig ha et utviklet og naturlig serviceinnstilling.",
     "percent": "80 %",
     "engagement": "Fast",
-    "start": "",
-    "positions": "1"
-   }
-  },
-  {
-   "id": "f5307fdb-590a-4e31-955b-1f23493dab89",
-   "title": "Lastebilsjåfør C1, C & CE - Til diverse bemanningsoppdrag",
-   "short": "Sjåfør",
-   "cat": "annet",
-   "employer": "Adecco Norge AS",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "vikar",
-   "under18": false,
-   "deadline": "06.12.2026",
-   "published": "2026-11-20T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/f5307fdb-590a-4e31-955b-1f23493dab89",
-   "details": {
-    "summary": "Lastebilsjåfører søkes – Diverse bemanningsoppdrag På vegne av våre kunder søker vi sjåfører med førerkort klasse C1, C og CE til diverse oppdrag i Oslo-området.",
-    "percent": "",
-    "engagement": "Vikariat",
     "start": "",
     "positions": "1"
    }
@@ -2456,33 +2387,10 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/4876428f-5127-41d3-b1c2-33806e7235ed",
    "details": {
     "summary": "Om stillingen Er du interessert i en relevant deltidsjobb ved siden av studiene? Vi har ledig 2 faste stillinger som studentmedarbeider i Knutepunktet. Knutepunktet er UiOs sentrale infosenter for søkere og studenter, og er en del av Seksjon for opptak i Avdeling for studieadministrasjon.",
-    "percent": "25 %",
+    "percent": "20–25 %",
     "engagement": "Fast",
     "start": "",
     "positions": "2"
-   }
-  },
-  {
-   "id": "16174e43-a945-4427-ae11-2dfa08c810b2",
-   "title": "Førstekonsulent/seniorkonsulent ved Holbergprisen",
-   "short": "Førstekonsulent/seniorkonsulent ved…",
-   "cat": "annet",
-   "employer": "Universitetet i Bergen",
-   "area": "Bergen",
-   "city": "Bergen",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "2026-12-06T00:00:00",
-   "published": "2026-11-19T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/16174e43-a945-4427-ae11-2dfa08c810b2",
-   "details": {
-    "summary": "Kunnskap som formar samfunnet UiB skal vere blant Europas fremste universitet, internasjonalt kjent for høg kvalitet i forsking og utdanning. Som samfunnsinstitusjon skal vi bidra til ei berekraftig og demokratisk utvikling og vere ein attraktiv og inkluderande studie- og arbeidsplass.",
-    "percent": "30 %",
-    "engagement": "Fast",
-    "start": "",
-    "positions": "1"
    }
   },
   {
@@ -2762,35 +2670,12 @@
    }
   },
   {
-   "id": "7be075cd-81b9-4563-b2ec-c8b36ab68c71",
-   "title": "Har du egen El-bil og ønsker en deltidsjobb i Trondheim som budbilsjåfør?",
-   "short": "Budbilsjåfør",
-   "cat": "annet",
-   "employer": "Dilevka Management AS",
-   "area": "Heimdal",
-   "city": "Trondheim",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "Snarest",
-   "published": "2026-11-17T11:50:58+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/7be075cd-81b9-4563-b2ec-c8b36ab68c71",
-   "details": {
-    "summary": "Har du egen El-bil og ønsker en deltidsjobb i Trondheim som budbilsjåfør? Vi søker etter sjåfører med til å levere små og mellomstore-pakker i Trondheim. Som budbilsjåfør vil du levere pakker på kveldstid til private kunder.",
-    "percent": "",
-    "engagement": "Annet",
-    "start": "Etter avtale",
-    "positions": "2"
-   }
-  },
-  {
    "id": "658d8934-ac76-4259-806f-3d87980b98b3",
    "title": "Mal Proff Åsane søker en engasjert butikkmedarbeider i 50% vikariat",
    "short": "Butikkmedarbeider",
    "cat": "butikk",
    "employer": "Mestergruppen",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -2813,7 +2698,7 @@
    "short": "Barnehageassistent",
    "cat": "barn",
    "employer": "uWork AS",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -2874,29 +2759,6 @@
     "engagement": "Vikariat",
     "start": "",
     "positions": "10"
-   }
-  },
-  {
-   "id": "15a44fe0-c3a5-4388-9ca1-a386600c676f",
-   "title": "Experienced movers wanted! Apply now",
-   "short": "Experienced movers wanted",
-   "cat": "annet",
-   "employer": "Pecus AS/avd Flytt & Montasje",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "en",
-   "englishOk": true,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "ASAP",
-   "published": "2026-11-17T00:00:01+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/15a44fe0-c3a5-4388-9ca1-a386600c676f",
-   "details": {
-    "summary": "We are currently seeking strong, motivated, and reliable workers who thrive in a physically active role. In this position, you will primarily be involved in office relocations, which are generally less demanding than moving private households.",
-    "percent": "",
-    "engagement": "Annet",
-    "start": "",
-    "positions": "5"
    }
   },
   {
@@ -3112,7 +2974,7 @@
    "short": "Renholder",
    "cat": "butikk",
    "employer": "Achive Quality Mohamed Cleaning",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": true,
@@ -3204,7 +3066,7 @@
    "short": "Join our team of Tour Guides in Bergen",
    "cat": "mat",
    "employer": "Norwegian Guide Service",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "en",
    "englishOk": true,
@@ -3219,29 +3081,6 @@
     "engagement": "Sesong",
     "start": "2027-05-01",
     "positions": "20"
-   }
-  },
-  {
-   "id": "a80cb5b8-3875-475f-b40c-c5fb3ae05e72",
-   "title": "Nattevakt til Barneverninstitusjon",
-   "short": "Nattevakt Ullern",
-   "cat": "omsorg",
-   "employer": "Aurora Omsorg AS",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "13.12.2026",
-   "published": "2026-11-16T13:22:12.115659+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/a80cb5b8-3875-475f-b40c-c5fb3ae05e72",
-   "details": {
-    "summary": "I Aurora Omsorg Oslo har vi flere barnevernsavdelinger der vi hver dag jobber for å skape trygghet, gode relasjoner og utvikling for barn og unge. Hos oss blir du en del av et faglig og engasjert miljø med et viktig samfunnsoppdrag.",
-    "percent": "87 %",
-    "engagement": "Fast",
-    "start": "",
-    "positions": "1"
    }
   },
   {
@@ -3330,7 +3169,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/3ece2e2d-d3f1-472f-8885-53802eecd1c5",
    "details": {
     "summary": "Arbeidssted: Dalsroa, Oslo (1285) Stilling: Våken nattevakt, 50–70 % Antall stillinger: 5 Oppstart: 1. januar 2027, eller etter avtale Vil du bidra til trygghet og gode tjenester gjennom natten? Viken Bo og Omsorg søker fem engasjerte og ansvarsbevisste nattevakter til vår avdeling Dalsroa i Oslo.",
-    "percent": "70 %",
+    "percent": "50–70 %",
     "engagement": "Fast",
     "start": "",
     "positions": "5"
@@ -3399,7 +3238,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/badb7650-b4e5-4410-97ba-243e27eda65e",
    "details": {
     "summary": "Vi har nå to ledige faste stillinger på 25,88 % med jobb annenhver helg som miljøarbeider i boligen vår. Arbeidsplassen er en tilrettelagt bolig sentralt plassert på Berg/Ullevål.",
-    "percent": "88 %",
+    "percent": "26 %",
     "engagement": "Fast",
     "start": "",
     "positions": "2"
@@ -3537,7 +3376,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/e1e10cee-65f5-48c9-bc99-169423c18898",
    "details": {
     "summary": "Er du en trygg og omsorgsfull person som trives med å hjelpe andre og ønsker å gjøre en forskjell i hverdagen? Da kan dette være muligheten du ser etter! Hva er BPA?",
-    "percent": "91 %",
+    "percent": "86 %",
     "engagement": "Fast",
     "start": "",
     "positions": "1"
@@ -3606,7 +3445,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/4345c0a8-c580-4c75-b2fa-02801b5cc947",
    "details": {
     "summary": "Vi søker faste helgestillinger 2., 3. eller 4. hver helg til vårt Omsorgsteam på Janaflaten i Drotningsvik. Turnus i årsplan (dag/kveld).",
-    "percent": "15 %",
+    "percent": "19 %",
     "engagement": "Fast",
     "start": "",
     "positions": "5"
@@ -3629,7 +3468,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/0a6dfdfe-cdaa-4c27-b944-e2a94a30b8c1",
    "details": {
     "summary": "Vil du ha en jobb som gir mer enn bare lønn på konto? Er du student innen helse- og omsorgsfag og ønsker en relevant jobb ved siden av studiene? Hos oss får du muligheten til å omsette teori til praksis, utvikle deg faglig og gjøre en forskjell i andre sine liv.",
-    "percent": "15 %",
+    "percent": "100 %",
     "engagement": "Fast",
     "start": "",
     "positions": "3"
@@ -3963,7 +3802,7 @@
    "short": "Barnehagemedarbeider",
    "cat": "barn",
    "employer": "Pedagogisk Bemanning As",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -4078,7 +3917,7 @@
    "short": "Barnehageassistent",
    "cat": "barn",
    "employer": "NESTWORK",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -4124,7 +3963,7 @@
    "short": "Barnehageassistent",
    "cat": "barn",
    "employer": "NESTWORK",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -4139,75 +3978,6 @@
     "engagement": "Vikariat",
     "start": "Etter avtale",
     "positions": "3"
-   }
-  },
-  {
-   "id": "40b9af2b-0ec3-4438-82e3-8564821d9fc7",
-   "title": "Accounts ",
-   "short": "Accounts",
-   "cat": "annet",
-   "employer": "Metall Mann As",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "en",
-   "englishOk": true,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "Snarest",
-   "published": "2026-11-11T17:43:43+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/40b9af2b-0ec3-4438-82e3-8564821d9fc7",
-   "details": {
-    "summary": "Job Advertisement Part-Time Accounting Specialist – Norwegian Bookkeeping / Fiken (1 hour per week) We are looking for an experienced accounting professional to support our business with weekly bookkeeping and accounting tasks. The role is small but ongoing: approximately 1 hour per week.",
-    "percent": "",
-    "engagement": "Fast",
-    "start": "Etter avtale",
-    "positions": "1"
-   }
-  },
-  {
-   "id": "8aa8164c-697d-49a9-bbb6-6a370291e603",
-   "title": "Jobb intensivt - få lange friperioder ",
-   "short": "Kantinemedarbeider til rotasjon",
-   "cat": "mat",
-   "employer": "Anonym arbeidsgiver",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": true,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "Snarest",
-   "published": "2026-11-11T15:09:27.797759+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/8aa8164c-697d-49a9-bbb6-6a370291e603",
-   "details": {
-    "summary": "Er du kantinemedarbeider og ønsker en arbeidshverdag som gir deg mer sammenhengende fri? Vi søker dyktige kantinemedarbeidere til rotasjonsoppdrag hos våre kunder over hele Norge. Du jobber i rotasjon, for eksempel 7/7 eller 14/14, og bor på arbeidsstedet gjennom hele arbeidsperioden.",
-    "percent": "",
-    "engagement": "Vikariat",
-    "start": "22.12.2026",
-    "positions": "10"
-   }
-  },
-  {
-   "id": "90830ae4-a089-4941-8f32-f9e39fcfdd6c",
-   "title": "Jobb intensivt - få lange friperioder ",
-   "short": "Renholder til rotasjon",
-   "cat": "butikk",
-   "employer": "Anonym arbeidsgiver",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": true,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "Snarest",
-   "published": "2026-11-11T15:05:58.080386+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/90830ae4-a089-4941-8f32-f9e39fcfdd6c",
-   "details": {
-    "summary": "Er du renholder og ønsker en arbeidshverdag som gir deg mer sammenhengende fri? Vi søker dyktige renholdere til rotasjonsoppdrag hos våre kunder over hele Norge. Du jobber i rotasjon, for eksempel 7/7 eller 14/14, og bor på arbeidsstedet gjennom hele arbeidsperioden.",
-    "percent": "",
-    "engagement": "Vikariat",
-    "start": "22.12.2026",
-    "positions": "10"
    }
   },
   {
@@ -4434,7 +4204,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/02b22d9e-a3d3-4374-9e32-0ae7a272040d",
    "details": {
     "summary": "Etat for bibliotek og kultur ansetter nå ungdom til å jobbe ved åpne møteplasser for ungdom i Fyllingsdalen, Slettebakken, Ytre Arna og sentrum. De åpne møteplassene er et sted hvor ungdom kan møtes, være sosiale og drive med ulike kulturaktiviteter.",
-    "percent": "33 %",
+    "percent": "13 %",
     "engagement": "Engasjement",
     "start": "2027-01-11",
     "positions": "17"
@@ -4618,7 +4388,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/11bb4d11-f953-4df7-8a8d-40c3ee74117c",
    "details": {
     "summary": "Liker du å hjelpe andre og skape gode opplevelser? Som BPA-assistent hos meg får du en meningsfull jobb der du bidrar til at jeg kan leve et aktivt og selvstendig liv.",
-    "percent": "50 %",
+    "percent": "30–50 %",
     "engagement": "Fast",
     "start": "",
     "positions": "1"
@@ -4802,32 +4572,9 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/fb8e8ad6-8441-4b66-a29e-b9955b77af21",
    "details": {
     "summary": "Jeg søker en assistent i fast stilling på 70-80%, med mulighet for økning i stillingsstørrelse. Dette er en veletablert BPA-ordning i Fana bydel med 15 år i drift. Stillingen er fordelt på fire ukedager, med vakter både på dagtid og ettermiddag/kveld.",
-    "percent": "80 %",
+    "percent": "70–80 %",
     "engagement": "Fast",
     "start": "",
-    "positions": "1"
-   }
-  },
-  {
-   "id": "c1362d66-303d-4953-a9b3-13438bdab914",
-   "title": "Fagkonsulent - Saksbehandler for TT",
-   "short": "Fagkonsulent",
-   "cat": "omsorg",
-   "employer": "Seksjon psykisk helse og forvaltning, Oslo kommune, Bydel Grorud",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "2026-11-29T00:00:00",
-   "published": "2026-11-10T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/c1362d66-303d-4953-a9b3-13438bdab914",
-   "details": {
-    "summary": "Vi søker en saksbehandler til TT-ordningen (tilrettelagt transport). Utlysningen gjelder en midlertidig stilling frem til 31.12.27 på 50%.",
-    "percent": "50 %",
-    "engagement": "Vikariat",
-    "start": "2027-01-04",
     "positions": "1"
    }
   },
@@ -4940,7 +4687,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/b32585a9-c75e-4138-9ff2-906eba890ab0",
    "details": {
     "summary": "Er du en trygg, omsorgsfull og fleksibel person som ønsker en meningsfull deltidsjobb? Da har du kommet til riktig sted! Hva er BPA? Brukerstyrt personlig assistanse (BPA) er en alternativ måte å organisere tjenestene praktisk og personlig bistand på for mennesker med nedsatt funksjonsevne.",
-    "percent": "43 %",
+    "percent": "39 %",
     "engagement": "Fast",
     "start": "",
     "positions": "1"
@@ -4966,29 +4713,6 @@
     "percent": "",
     "engagement": "Vikariat",
     "start": "Etter avtale",
-    "positions": "1"
-   }
-  },
-  {
-   "id": "5668fa92-3e9d-4984-878d-8c1062efb500",
-   "title": "Permanent makeup-artist (PMU) søkes – 50 % stilling",
-   "short": "Hudpleier",
-   "cat": "butikk",
-   "employer": "Rox Beauty Academy",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "2026-12-23",
-   "published": "2026-11-09T21:14:02+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/5668fa92-3e9d-4984-878d-8c1062efb500",
-   "details": {
-    "summary": "Permanent makeup-artist (PMU) søkes – 50 % stilling Hva vi ser etter Vi søker en dyktig og motivert permanent makeup-artist (PMU) til vårt studio på Frogner i Oslo. Vi ønsker helst en kandidat med 1--2 års erfaring innen permanent makeup av bryn. Erfaring med lepper og vippekant er en stor fordel.",
-    "percent": "50 %",
-    "engagement": "Fast",
-    "start": "2026-11-15",
     "positions": "1"
    }
   },
@@ -5044,7 +4768,7 @@
    "short": "Renholder",
    "cat": "butikk",
    "employer": "Lijo Renhold As",
-   "area": "Oslo",
+   "area": "Trondheim",
    "city": "Trondheim",
    "lang": "no",
    "englishOk": false,
@@ -5170,7 +4894,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/6f6b5e30-cc3c-4e4b-8867-3d032ea5988d",
    "details": {
     "summary": "For å styrke teamet vårt i Stovner søker vi nå: Butikkselger 13,85 t/u Hovedsakelige arbeidsområder Varehåndtering Kundeservice, kundebehandling og betjening av kunder Salg Arbeid ved kasse Samarbeid med andre avdelinger i et teamorientert New Yorker Din profil Vi vil gjerne se at du er over 18 år …",
-    "percent": "92 %",
+    "percent": "37 %",
     "engagement": "Fast",
     "start": "",
     "positions": "1"
@@ -5297,7 +5021,7 @@
    "short": "Vekter",
    "cat": "annet",
    "employer": "Engen Service AS - Argus",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -5545,29 +5269,6 @@
    }
   },
   {
-   "id": "b52ce914-d367-4a77-a1f8-20bbb063aab7",
-   "title": "Undervisningsstilling i Samfunnsøkonomi 1 og 2",
-   "short": "Undervisningsstilling i Samfunnsøkonomi 1…",
-   "cat": "barn",
-   "employer": "       Bergen katedralskole",
-   "area": "Bergen",
-   "city": "Bergen",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "2026-11-29T00:00:00",
-   "published": "2026-11-06T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/b52ce914-d367-4a77-a1f8-20bbb063aab7",
-   "details": {
-    "summary": "Er du ein pedagog med hjarte for at kvar enkelt kan få vere den dei er og utvikle seg som menneske både fagleg og sosialt? Ynskjer du å jobbe på ein skule med lange tradisjonar, der det er eit godt fagleg miljø og stort samfunnsengasjement hos både hos elevar og tilsette?",
-    "percent": "56 %",
-    "engagement": "Vikariat",
-    "start": "2027-01-04",
-    "positions": "1"
-   }
-  },
-  {
    "id": "03d663ee-b857-422f-8671-e929d59c6be4",
    "title": "Er du den nye selgeren ved 7-Eleven Schous Plass?",
    "short": "Butikkmedarbeider",
@@ -5660,29 +5361,6 @@
    }
   },
   {
-   "id": "5490b96c-fb3d-469a-9240-e5844e10f98b",
-   "title": "Kontoransatt - Erfaring med regnskap - Oslo",
-   "short": "Kontoransatt",
-   "cat": "annet",
-   "employer": "Henrikson As",
-   "area": "Oslo",
-   "city": "Oslo",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "2026-12-11",
-   "published": "2026-11-05T12:31:08+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/5490b96c-fb3d-469a-9240-e5844e10f98b",
-   "details": {
-    "summary": "Henrikson AS søker en selvstendig administrasjonsmedarbeider til varierte kontoroppgaver innen byggebransjen. Hva vi ser etter Vi ser etter en person med erfaring innen regnskap og administrasjon. Erfaring med Tripletex eller lignende.",
-    "percent": "",
-    "engagement": "Fast",
-    "start": "Etter avtale",
-    "positions": "1"
-   }
-  },
-  {
    "id": "88f67b4a-9fa4-4860-be42-56fca42987a0",
    "title": "50% stilling søkes til Grønt Fokus Alnabru Oslo",
    "short": "40-50% stilling",
@@ -5734,7 +5412,7 @@
    "short": "Barnehagemedarbeider",
    "cat": "barn",
    "employer": "Pedagogisk Bemanning As",
-   "area": "Oslo",
+   "area": "Bergen",
    "city": "Bergen",
    "lang": "no",
    "englishOk": false,
@@ -5821,29 +5499,6 @@
    }
   },
   {
-   "id": "0b57d444-e1eb-4d57-bd88-4a0be8f7088f",
-   "title": "Personlig trener",
-   "short": "Personlig trener",
-   "cat": "kultur",
-   "employer": "Studentsamskipnaden på Vestlandet - Sammen",
-   "area": "Bergen",
-   "city": "Bergen",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "2026-11-30T00:00:00",
-   "published": "2026-11-05T00:00:00+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/0b57d444-e1eb-4d57-bd88-4a0be8f7088f",
-   "details": {
-    "summary": "Om Trene Sammen Ønsker du å bidra til gode trenings opplevelser for studenter og andre? Vi i Sammen skal nå øke vårt team av personlige trenere og søker deg som brenner for trening, glad i mennesker og liker å jobbe målrettet.",
-    "percent": "",
-    "engagement": "Fast",
-    "start": "",
-    "positions": "2"
-   }
-  },
-  {
    "id": "6298e134-9192-4909-8960-5635cad11d37",
    "title": "KIWI Vogtsgate søker etter butikkmedarbeider deltid 40 %",
    "short": "Butikkmedarbeider",
@@ -5883,7 +5538,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/c80753b5-49ca-4a9f-a4c9-0ece2245c962",
    "details": {
     "summary": "Søker en hundefrisør som er åpen for en utfording Hva vi ser etter Vi ser etter en frisør om ikke er redd for en utfordring En som kan jobbe selvstendig men også bra i team En som brenner for faget sitt Arbeidsoppgaver Vask og klipp av hund katt Alt fra potesstell til raseklipp Vi tilbyr Vi kan …",
-    "percent": "100 %",
+    "percent": "50–100 %",
     "engagement": "Fast",
     "start": "Etter avtale",
     "positions": "1"
@@ -6327,29 +5982,6 @@
    }
   },
   {
-   "id": "be2a930f-162a-4be2-903f-775602cc95a7",
-   "title": "Hundefrisør med erfaring ",
-   "short": "Hundefrisør",
-   "cat": "annet",
-   "employer": "Bergen Hundesalong As",
-   "area": "Nesttun",
-   "city": "Bergen",
-   "lang": "no",
-   "englishOk": false,
-   "type": "deltid",
-   "under18": false,
-   "deadline": "Snarest",
-   "published": "2026-10-31T03:10:44+01:00",
-   "link": "https://arbeidsplassen.nav.no/stillinger/stilling/be2a930f-162a-4be2-903f-775602cc95a7",
-   "details": {
-    "summary": "Bergen Hundesalong søker hundefrisør med erfaring Hva vi ser etter Hundefrisør med erfaring som kan jobbe selvstendig. Arbeidsoppgaver Bergen Hundesalong AS søker hundefrisør med erfaring. 50% stilling med mulighet for mer etterhvert. Fleksibel arbeidstid. Gode arbeidsforhold, rolig atmosfære.",
-    "percent": "50 %",
-    "engagement": "Fast",
-    "start": "2026-11-16",
-    "positions": "1"
-   }
-  },
-  {
    "id": "744b3b66-3d95-4c03-9211-32d664590251",
    "title": "Vil du være den som gjør en stor forskjell i et barns liv?",
    "short": "Personlig assistent",
@@ -6573,7 +6205,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/94b16fab-b47b-48b9-92c3-37904f4f45c3",
    "details": {
     "summary": "Liker du å lage mat og bakst, møte mennesker og gi god service? Rosenborg Bakeri søker butikkmedarbeidere i 75–99 % stilling til våre filialer i Midtbyen. Vi ser etter deg som er pålitelig, trives med høyt tempo og vil bidra til fristende disker, gode kundeopplevelser og et hyggelig arbeidsmiljø.",
-    "percent": "99 %",
+    "percent": "75–99 %",
     "engagement": "Fast",
     "start": "Etter avtale",
     "positions": "2"
@@ -6665,7 +6297,7 @@
    "link": "https://arbeidsplassen.nav.no/stillinger/stilling/25d27105-e2cb-40de-ade4-7ca5b1cac836",
    "details": {
     "summary": "Renholdere søkes (1-3 pers ) Arbeidssted : Trondheim sentrum og omegn Hva vi ser etter Ønsker gjerne at du har erfaring med renhold, men ikke nødvendig. Positiv og blid..med et ønske om å gjøre kunden fornøyd. Om du har førerkort kl B er det en ubetinget fordel.",
-    "percent": "100 %",
+    "percent": "20–100 %",
     "engagement": "Fast",
     "start": "Etter avtale",
     "positions": "2"

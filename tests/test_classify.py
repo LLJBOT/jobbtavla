@@ -116,3 +116,58 @@ def test_nav_jobtitle_is_also_checked_for_exclusions():
 ])
 def test_broad_nav_jobtitles_do_not_exclude_entry_jobs(title, jobtitle):
     assert is_youth_fit({"title": title, "jobtitle": jobtitle, "extent": "Deltid", "description": ""})
+
+
+# --- Review round 2: skilled jobs that slipped in as "Deltid" ---
+
+@pytest.mark.parametrize("title,jobtitle", [
+    ("Accounts", "Regnskapsansvarlig"),
+    ("Lastebilsjåfør C1, C & CE - Til diverse bemanningsoppdrag", "Sjåfør - Lastebil/ Vogntog"),
+    ("Undervisningsstilling i Samfunnsøkonomi 1 og 2", "Undervisningsstilling"),
+    ("Førstekonsulent/seniorkonsulent ved Holbergprisen", ""),
+    ("Fagkonsulent - Saksbehandler for TT", ""),
+    ("Permanent makeup-artist (PMU) søkes – 50 % stilling", "Hudpleier"),
+    ("Hundefrisør med erfaring", "Hundefrisør"),
+    ("Personlig trener", "Personlig trener"),
+    ("Experienced movers wanted! Apply now", "Mover"),
+    ("Nattevakt til Barneverninstitusjon", "Nattevakt"),
+])
+def test_skilled_part_time_titles_are_not_youth_fit(title, jobtitle):
+    assert not is_youth_fit({"title": title, "jobtitle": jobtitle, "extent": "Deltid", "description": ""})
+
+
+@pytest.mark.parametrize("body", [
+    "We need someone with at least 15 years’ experience with Norwegian accounting.",
+    "Vi søker sjåfører med førerkort klasse C1, C og CE.",
+    "Vi søker deg som: Har egen El-bil og gyldig førerkort.",
+    "Du må ha egen bil.",
+    "Krav: minimum 3-årig høgskole innen helsefag.",
+    "Kvalifikasjoner: Formell undervisningskompetanse og pedagogisk utdanning.",
+    "We are looking for experienced canteen assistants for rotational work.",
+    "Minst 2 års erfaring fra tilsvarende stilling.",
+])
+def test_body_requirements_exclude_part_time_job(body):
+    ad = {"title": "Medarbeider", "extent": "Deltid", "description": f"<p>{body}</p>"}
+    assert not is_youth_fit(ad)
+
+
+@pytest.mark.parametrize("body", [
+    "Erfaring er en fordel, men ikke et krav.",
+    "Vi gir deg verdifull erfaring og opplæring.",
+    "Har du førerkort klasse B er det en fordel.",
+    "Du blir en del av et team med erfarne kolleger.",
+])
+def test_soft_experience_wording_keeps_entry_job(body):
+    ad = {"title": "Butikkmedarbeider", "extent": "Deltid", "description": f"<p>{body}</p>"}
+    assert is_youth_fit(ad)
+
+
+@pytest.mark.parametrize("title,body", [
+    ("BPA-assistenter søkes", "Førerkort klasse B og egen bil er ikke et krav."),
+    ("Fast helgestilling i Åsane nord", "Alle som bor her har egen bil."),
+    ("Indi Gastrobar søker ny servitør", "Du må være minimum 20år\n erfaring fra restaurant er en fordel."),
+    ("Kundekonsulent | Studenter | Ingen erfaring nødvendig", ""),
+    ("Assistent AKS", "Barne- og ungdomsarbeider eller pedagogisk utdanning er en fordel."),
+])
+def test_review_false_negatives_stay_youth_fit(title, body):
+    assert is_youth_fit({"title": title, "extent": "Deltid", "description": f"<p>{body}</p>"})

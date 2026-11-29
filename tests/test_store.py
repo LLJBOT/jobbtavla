@@ -51,8 +51,10 @@ def test_to_job_has_no_contact_details_and_expected_keys():
     assert job["link"].startswith("https://arbeidsplassen.nav.no/")
 
 
-def test_area_falls_back_to_oslo():
-    assert to_job(dict(ADS["butikk20"], workLocations=[]))["area"] == "Oslo"
+def test_area_never_invents_oslo():
+    assert to_job(dict(ADS["butikk20"], workLocations=[]))["area"] == ""
+    loc = [{"municipal": "BERGEN", "postalCode": "5003"}]
+    assert to_job(dict(ADS["butikk20"], workLocations=loc))["area"] == "Bergen"
     loc = [{"city": "OSLO", "postalCode": "0150"}]
     assert to_job(dict(ADS["butikk20"], workLocations=loc))["area"] == "Oslo"
 
@@ -163,3 +165,19 @@ def test_english_ok_phrases(text):
 def test_norwegian_still_required_is_not_english_ok(text):
     ad = dict(ADS["butikk20"], description=f"<p>Vi søker en blid medarbeider til butikken. {text}</p>")
     assert to_job(ad)["englishOk"] is False
+
+
+def test_patient_age_is_not_under18_flag():
+    ad = dict(ADS["butikk20"], description="<p>Avdelingen behandler barn og ungdom under 18 år.</p>")
+    assert to_job(ad)["under18"] is False
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Stillingen er på 36,92% fast.", "37 %"),
+    ("Det er en 71.61% stilling.", "72 %"),
+    ("Stilling på 50-100% etter avtale.", "50–100 %"),
+    ("Deltid 20 % stilling.", "20 %"),
+])
+def test_percent_handles_decimals_and_ranges(text, expected):
+    ad = dict(ADS["butikk20"], title="Medarbeider", description=f"<p>{text}</p>")
+    assert to_job(ad)["details"]["percent"] == expected
