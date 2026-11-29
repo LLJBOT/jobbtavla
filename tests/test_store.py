@@ -1,6 +1,7 @@
 import json
 from datetime import date
 from pathlib import Path
+import pytest
 
 from ungjobb.store import apply_events, build_jobs, to_job
 
@@ -42,7 +43,7 @@ def test_build_jobs_keeps_only_youth_fit_newest_first():
 
 def test_to_job_has_no_contact_details_and_expected_keys():
     job = to_job(ADS["butikk20"])
-    assert set(job) == {"id", "title", "short", "cat", "employer", "area", "city", "lang", "type",
+    assert set(job) == {"id", "title", "short", "cat", "employer", "area", "city", "lang", "englishOk", "type",
                         "under18", "deadline", "published", "link", "details"}
     assert set(job["details"]) == {"summary", "percent", "engagement", "start", "positions"}
     assert job["short"] and job["cat"]
@@ -134,3 +135,31 @@ def test_english_ad_keeps_its_english_headline_as_short_name():
     ad = dict(ADS["butikk20"], title="Bagel Enthusiast Wanted - Join Emmas Bagels in Oslo", jobtitle="Bakeriarbeider",
               description="<p>We are looking for a happy person who will join our team. You will bake with us and our guests are the best.</p>")
     assert to_job(ad)["short"] == "Bagel Enthusiast Wanted"
+
+
+@pytest.mark.parametrize("text", [
+    "Du kan kommunisere på norsk eller engelsk.",
+    "Gode kommunikasjonsevner på norsk og/eller engelsk.",
+    "Du bør beherske norsk/svensk evt flytende engelsk.",
+    "Snakke engelsk (og gjerne norsk/skandinavisk).",
+    "English-speaking applicants are welcome.",
+    "Communicate well in English or a Scandinavian language.",
+    "Good communication in Norwegian and/or English.",
+    "Arbeids språk er norsk eller engelsk som MÅ beherskes godt.",
+    "Engelsk er et must for kommunikasjon, og litauisk er en fordel.",
+])
+def test_english_ok_phrases(text):
+    ad = dict(ADS["butikk20"], description=f"<p>Vi søker en blid medarbeider til butikken. {text}</p>")
+    assert to_job(ad)["englishOk"] is True
+
+
+@pytest.mark.parametrize("text", [
+    "Du må snakke godt norsk og grunnleggende engelsk.",
+    "Taler og skriver godt norsk samt har grunnleggende kunnskaper i engelsk.",
+    "Snakker både norsk og engelsk flytende.",
+    "Kunne et skandinavisk språk samt engelsk.",
+    "Vi har kunder fra hele verden.",
+])
+def test_norwegian_still_required_is_not_english_ok(text):
+    ad = dict(ADS["butikk20"], description=f"<p>Vi søker en blid medarbeider til butikken. {text}</p>")
+    assert to_job(ad)["englishOk"] is False

@@ -31,6 +31,23 @@ def _lang(ad):
     return "en" if en >= 6 and en > no * 1.5 else "no"
 
 
+# Phrases where English is an alternative to Norwegian (or is the only language asked for).
+# "norsk OG engelsk" (both required) deliberately does not match.
+ENGLISH_OK = re.compile(
+    r"norsk\s*(eller|og\s*/\s*eller|/)\s*engelsk|engelsk\s*(eller|og\s*/\s*eller)\s*norsk"
+    r"|\bevt\.?\s*(flytende\s+)?engelsk"
+    r"|snakke\s+engelsk\s*\(og\s+gjerne\s+norsk"
+    r"|engelsk\s+er\s+et\s+must"
+    r"|(norwegian|scandinavian(\s+language)?)\s+(or|and\s*/\s*or)\s+english"
+    r"|english\s+(or|and\s*/\s*or)\s+(a\s+)?(scandinavian|norwegian)"
+    r"|english[- ]speaking\s+applicants\s+are\s+welcome",
+    re.I)
+
+
+def _english_ok(ad):
+    return bool(ENGLISH_OK.search(plain_text(ad.get("description"))))
+
+
 def _city(ad):
     locs = ad.get("workLocations") or []
     m = (locs[0].get("municipal") or locs[0].get("city") or "") if locs else ""
@@ -82,6 +99,7 @@ def to_job(ad):
         "area": _area(ad),
         "city": _city(ad),
         "lang": lang,
+        "englishOk": lang == "en" or _english_ok(ad),
         "type": job_type(ad),
         "under18": bool(UNDER18.search(text)),
         "deadline": ad.get("applicationDue") or "",

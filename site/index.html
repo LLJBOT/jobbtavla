@@ -89,6 +89,8 @@ h1{margin:0;font-weight:900;font-stretch:72%;font-size:clamp(52px,9vw,104px);lin
 .foot b{font-weight:800}
 .stamp{position:absolute;top:10px;right:10px;font-weight:900;font-stretch:80%;font-size:13px;color:var(--pin);border:2px solid var(--pin);padding:0 5px;transform:rotate(6deg)}
 .stamp.soon{color:var(--ink);border-color:var(--ink);transform:rotate(-4deg)}
+.entag{font-size:12px;font-weight:700;margin:-6px 0 10px;padding:1px 6px;background:rgba(255,255,255,.6)}
+.enwarn{margin:0 0 14px;padding:8px 10px;background:var(--sommerjobb);font-size:14px}
 .u18{font-size:13px;font-weight:700;background:rgba(255,255,255,.6);padding:0 5px}
 .more{display:block;margin:34px auto 0;min-height:48px;padding:0 26px;border:0;background:var(--paper);font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 12px -8px rgba(40,25,10,.6)}
 .empty{grid-column:1/-1;padding:26px;background:var(--paper);font-size:17px}
@@ -280,7 +282,8 @@ const T={
   search:'Search for café, bakery, guide …',reset:'Show everything again',more:'Show more notes',
   idle:'Newest notes first. Tap a note to read more.',showing:(a,b)=>`Showing ${a} of ${b} jobs`,
   empty:'No notes match. Tap "Show everything again" or try another word.',emptyAll:'The board is empty right now. Try again tomorrow.',
-  frist:'Deadline',asap:{'snarest':'As soon as possible','fortløpende':'Rolling','snarest mulig':'As soon as possible'},u18ok:'Under 18 OK',stampNew:'NEW',stampSoon:'CLOSING SOON',
+  frist:'Deadline',asap:{'snarest':'ASAP','fortløpende':'Rolling','snarest mulig':'ASAP','etter avtale':'By agreement'},
+  eng:{'Fast':'Permanent','Vikariat':'Temporary','Engasjement':'Fixed-term','Sesong':'Seasonal','Feriejobb':'Summer job','Prosjekt':'Project','Åremål':'Fixed-term','Annet':'Other','Trainee':'Trainee','Lærling':'Apprentice'},u18ok:'Under 18 OK',stampNew:'NEW',stampSoon:'CLOSING SOON',
   fStilling:'Position',fAns:'Employment',fStart:'Start',fDue:'Deadline',fPos:'Openings',
   adName:'Original ad title',apply:'Read the ad and apply on NAV',applyNote:'You apply directly to the employer through NAV (Norway\'s job service). Jobbtavla never sees your application.',close:'Close',
   finnLead:'More part-time jobs are listed on Finn (in Norwegian).',finnLink:c=>`See part-time jobs in ${c} on Finn`,u18Link:'Under 18?',
@@ -296,8 +299,9 @@ const T={
   updated:d=>` Updated ${d}.`,
   months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
   langBtn:'Norsk',loadFail:'Couldn\'t load the job list right now. Reload the page in a little while.',
-  enOnly:(n,m)=>`Showing only ads written in English (${n}). Tap to also see the ${m} in Norwegian.`,enAll:n=>`Showing all ads, ${n} of them in Norwegian. Tap to show only English ads.`,
-  enEmpty:(c,n)=>`No ads written in English in ${c} right now. Tap the button above to see all ${n} jobs – many employers accept English speakers.`}
+  enOnly:(n,m)=>`Showing ${n} jobs where English is enough. Tap to also see the other ${m}, which ask for Norwegian.`,enAll:n=>`Showing all jobs – ${n} of them ask for Norwegian. Tap to show only jobs where English is enough.`,
+  enTag:'Ad in Norwegian · English OK',enTagLong:'This ad is written in Norwegian, but it says English is fine. Your browser can translate the page.',
+  enEmpty:(c,n)=>`No jobs in ${c} say English is enough right now. Tap the button above to see all ${n} jobs.`}
 };
 
 const TYPES=['deltid','ekstrahjelp','vikar','sommerjobb'];
@@ -326,7 +330,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const tilt=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))|0;return ((Math.abs(h)%31)-15)/10};
 
 // jobs in the chosen city (and, in English mode with the switch on, only English ads)
-const pool=()=>jobs.filter(j=>j.city===CITY&&(L!=='en'||!f.enOnly||j.lang==='en'));
+const pool=()=>jobs.filter(j=>j.city===CITY&&(L!=='en'||!f.enOnly||j.englishOk));
 function match(j,skip){
   return (skip==='type'||!f.type||j.type===f.type)
    &&(skip==='cat'||!f.cat||j.cat===f.cat)
@@ -354,7 +358,7 @@ function render(){
   $('nNew').textContent=base.filter(j=>j.isNew).length;
   $('nSoon').textContent=base.filter(j=>j.soon).length;
   if(L==='en'){
-    const all=jobs.filter(j=>j.city===CITY),en=all.filter(j=>j.lang==='en').length;
+    const all=jobs.filter(j=>j.city===CITY),en=all.filter(j=>j.englishOk).length;
     $('enOnly').setAttribute('aria-pressed',String(f.enOnly));
     $('enOnly').textContent=f.enOnly?T.en.enOnly(en,all.length-en):T.en.enAll(all.length-en);
   }
@@ -368,6 +372,7 @@ function render(){
     ${j.isNew?`<span class="stamp">${t('stampNew')}</span>`:j.soon?`<span class="stamp soon">${t('stampSoon')}</span>`:''}
     <h3${j.short.length>20||j.short.split(' ').some(w=>w.length>18)?' class="long"':''}>${esc(j.short)}</h3>
     <span class="emp">${esc(j.employer.split(',')[0])}</span>
+    ${L==='en'&&j.lang!=='en'&&j.englishOk?`<span class="entag">${T.en.enTag}</span>`:''}
     <span class="foot"><span>${t('frist')} <b>${esc(fmt(j.due,j.deadline))}</b></span>${j.under18?`<span class="u18">${t('u18ok')}</span>`:''}</span>
    </button></li>`).join('');
   if(!base.length&&L==='en'&&f.enOnly) $('rows').innerHTML=`<li class="empty">${esc(T.en.enEmpty(CITY,jobs.filter(j=>j.city===CITY).length))}</li>`;
@@ -394,7 +399,7 @@ function renderPlaces(){
 
 function openJob(j){
   const d=j.details||{},start=parse(d.start);
-  const facts=[[t('fStilling'),d.percent||t(j.type)],[t('fAns'),d.engagement],[t('fStart'),start?fmt(start):d.start],
+  const facts=[[t('fStilling'),d.percent||t(j.type)],[t('fAns'),(t('eng')||{})[d.engagement]||d.engagement],[t('fStart'),start?fmt(start):(t('asap')[(d.start||'').toLowerCase()]||d.start)],
     [t('fDue'),fmt(j.due,j.deadline)],[t('fPos'),d.positions]].filter(x=>x[1]);
   $('card').innerHTML=`
    <button class="close" id="dClose" aria-label="${esc(t('close'))}">×</button>
@@ -402,6 +407,7 @@ function openJob(j){
    <h2 id="dTitle">${esc(j.short)}</h2>
    <div class="emp">${esc(j.employer)}</div>
    <p class="orig">${esc(t('adName'))}: «${esc(j.title)}»</p>
+   ${L==='en'&&j.lang!=='en'?`<p class="enwarn">${esc(j.englishOk?T.en.enTagLong:'This ad is written in Norwegian and may ask for Norwegian skills. Your browser can translate the page.')}</p>`:''}
    ${d.summary?`<p class="sum" lang="${j.lang==='en'?'en':'nb'}">${esc(d.summary)}</p>`:''}
    <dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
    <a class="apply" href="${esc(j.link)}" target="_blank" rel="noopener" data-track="sok-nav" data-title="${esc(j.city+' / '+j.cat+' / '+j.type)}">${esc(t('apply'))}</a>
@@ -433,7 +439,7 @@ applyStatic();$('count').textContent=L==='en'?'Loading jobs …':'Henter jobber 
 fetch('data/jobs.json').then(r=>r.json()).then(d=>{
   jobs=(d.jobs||[]).map(j=>{
     const pub=parse(j.published),due=parse(j.deadline);
-    return {...j,city:j.city||'Oslo',lang:j.lang||'no',due,isNew:!!pub&&today-pub<=3*DAY,soon:!!due&&due-today<=7*DAY,
+    return {...j,city:j.city||'Oslo',lang:j.lang||'no',englishOk:j.englishOk??j.lang==='en',due,isNew:!!pub&&today-pub<=3*DAY,soon:!!due&&due-today<=7*DAY,
       hay:[j.short,j.title,j.employer,T.no[j.type],T.en[j.type],T.no.cats[j.cat],T.en.cats[j.cat]].join(' ').toLowerCase()};
   });
   updated=d.updated||'';
