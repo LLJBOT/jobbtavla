@@ -51,3 +51,8 @@ def test_with_retries_gives_up_and_raises():
 
     with pytest.raises(OSError):
         with_retries(broken, tries=2, wait=lambda s: None)
+
+
+def test_deliberate_drop_can_be_allowed_but_floors_still_apply():
+    assert safe_to_publish({"jobs": 200, "students": 45}, {"jobs": 320, "students": 63}, allow_drop=True)[0]
+    assert not safe_to_publish({"jobs": 5, "students": 45}, {"jobs": 320, "students": 63}, allow_drop=True)[0]

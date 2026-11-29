@@ -55,3 +55,13 @@ NAV sample: 85 unique Oslo ads in ~2 days, ~10 youth-fit, zero mentioning ages 1
 - Directory sheet (site/data/programs.json): 14 recurring internship programmes, each with application window,
   who can apply and a verified source. Only a round confirmed open gets a deadline date; others say "usually …".
   Review yearly (August).
+
+## v4 – Full audit of every ad (29 Nov 2026)
+Every live ad (322 youth, 66 student) was read in full. An ad is removed when it *requires* something most
+16–19-year-olds don't have: a driving licence, prior experience in that line of work, specific education or
+study years, authorisation, or a minimum age of 20+. "A plus / not a requirement" wording keeps an ad.
+- `classify.hard_requirement()` catches the patterns automatically (licence, age 20+, required experience),
+  sentence by sentence, so future ads are filtered the same way.
+- `ungjobb/excluded.json` lists ads a person rejected that the rules can't judge (uuid -> reason).
+- The publish guard refuses big drops versus the live site; a deliberate drop needs a manual run with
+  `allow_drop` ticked.

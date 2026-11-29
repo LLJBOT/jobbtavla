@@ -76,12 +76,56 @@ LEVEL2_EXCLUDE = {"Lege", "Sykepleier", "Psykolog", "Tannhelse", "Universitet og
                   "Andre ingeniører", "Ingeniør og IT", "Jus", "Spesialsykepleier"}
 
 
+# --- Requirements most 16-19-year-olds can't meet (from a full read of every ad, Nov 2026) ---
+# Checked sentence by sentence, so "førerkort er en fordel" stays fine.
+SOFT = re.compile(r"fordel|ønsk|pluss|\bplus\b|gjerne|bonus|ikke\s+(et\s+|noe\s+)?(absolutt\s+)?(krav|nødvendig|avgjørende)"
+                  r"|trenger\s+(du\s+)?ikke|ingen\s+krav|ingen\s+betingelse|villig\s+til"
+                  r"|flere\s+av\s+stillingene|for\s+å\s+arbeide\s+i", re.I)
+# "gjerne" here usually qualifies the sector ("gjerne varehandel"), not the requirement.
+SOFT_EXPERIENCE = re.compile(r"fordel|ønsk|pluss|ikke\s+(et\s+|noe\s+)?(absolutt\s+)?krav|kompensere", re.I)
+LICENCE = re.compile(r"før[ea]rkort|sertifikat\s*kl|driver'?s\s+licen[cs]e", re.I)
+AGE = re.compile(r"(minimum|minst|over|fylt)\s+2\d\s*år|\b2\d\s*år\s*\+|mellom\s+2\d\s+og\s+\d\d\s*år"
+                 r"|aldersgruppen\s+2\d", re.I)
+EXPERIENCE = re.compile(
+    r"må\s+ha\s+(\w+\s+){0,2}(erfaring|praksis)|krever\s+erfaring|erfaring\W+min(imum|st)?\.?\s*\d+\s*år"
+    r"|journalistisk\s+erfaring|redaksjonell\s+erfaring|personer\s+med\s+erfaring\s+fra"
+    r"|salgserfaring\s+fra\s+tilsvarende", re.I)
+OPTIONAL_HEADING = re.compile(r"(fint|kjekt|flott)\s+om\s+du\s+har|ønsked\w*\s+(kvalifikasjon|kompetanse)\w*|ønsket\s+kompetanse|det\s+er\s+en\s+fordel", re.I)
+
+
+def _sentences(raw_html):
+    """Split an ad into list items / paragraphs / sentences, each with the text just before it."""
+    blocks = re.split(r"</li>|</p>|<br\s*/?>|</h\d>|\n", raw_html or "", flags=re.I)
+    out, before = [], ""
+    for block in blocks:
+        text = re.sub(r"\s+", " ", plain_text(block)).strip()
+        for sent in re.split(r"(?<=[.!?])\s+", text):
+            if sent:
+                out.append((sent, before[-160:]))
+                before += " " + sent
+    return out
+
+
+def hard_requirement(ad):
+    """'førerkort', 'alder' or 'erfaring' when the ad demands it; None otherwise."""
+    for sent, before in _sentences(ad.get("description")):
+        if AGE.search(sent):  # an age floor is a floor even under "ønskede kvalifikasjoner"
+            return "alder"
+        if EXPERIENCE.search(sent) and not SOFT_EXPERIENCE.search(sent):
+            return "erfaring"
+        if LICENCE.search(sent) and not SOFT.search(sent) and not OPTIONAL_HEADING.search(before):
+            return "førerkort"
+    return None
+
+
 def is_youth_fit(ad):
     title = ad.get("title") or ""
     occ = (ad.get("occupationCategories") or [{}])[0]
     if occ.get("level2") in LEVEL2_EXCLUDE:
         return False
     if TITLE_EXCLUDE.search(title) or TEXT_EXCLUDE.search(_text(ad)):
+        return False
+    if hard_requirement(ad):
         return False
     # NAV's own short job title is broad ("skiftledere", "pedagogisk medarbeider"),
     # so only check it for jobs that need a licence young people don't have.

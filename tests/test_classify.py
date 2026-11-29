@@ -165,9 +165,91 @@ def test_soft_experience_wording_keeps_entry_job(body):
 @pytest.mark.parametrize("title,body", [
     ("BPA-assistenter søkes", "Førerkort klasse B og egen bil er ikke et krav."),
     ("Fast helgestilling i Åsane nord", "Alle som bor her har egen bil."),
-    ("Indi Gastrobar søker ny servitør", "Du må være minimum 20år\n erfaring fra restaurant er en fordel."),
     ("Kundekonsulent | Studenter | Ingen erfaring nødvendig", ""),
     ("Assistent AKS", "Barne- og ungdomsarbeider eller pedagogisk utdanning er en fordel."),
 ])
 def test_review_false_negatives_stay_youth_fit(title, body):
     assert is_youth_fit({"title": title, "extent": "Deltid", "description": f"<p>{body}</p>"})
+
+
+# --- Full audit (Nov 2026): requirements a 16-19-year-old usually lacks ---
+from ungjobb.classify import hard_requirement
+
+
+def _ad(body, title="Medarbeider"):
+    return {"title": title, "extent": "Deltid", "description": body}
+
+
+@pytest.mark.parametrize("body", [
+    "<p>Kvalifikasjoner</p><ul><li>Førerkort klasse B</li><li>Godt humør</li></ul>",
+    "<p>Du må ha gyldig førerkort klasse B.</p>",
+    "<p>Må ha førerkort og snakke godt norsk</p>",
+    "<p>-Har førerkort klasse B/BE</p>",
+    "<p>Førerkort klasse B påkrevd.</p>",
+    "<p>Har hatt førerkort i minst to år</p>",
+    "<p>Kvalifikasjonskrav: Førerkort kl. B, norsk skriftlig</p>",
+    "<p>Domino's på Ullevål stadion søker medarbeidere med førerkort.</p>",
+    "<p>Søkjaren må ha førarkort klasse B.</p>",
+])
+def test_required_driving_licence_is_a_hard_requirement(body):
+    assert hard_requirement(_ad(body)) == "førerkort"
+
+
+@pytest.mark.parametrize("body", [
+    "<p>Førerkort er en fordel, men ikke et krav.</p>",
+    "<p>Førerkort klasse B er ønskelig</p>",
+    "<p>Fordel med førerkort klasse B</p>",
+    "<p>Førerkort er ikke nødvendig.</p>",
+    "<p>Gjerne har førerkort og tilgang til bil</p>",
+    "<p>Ønskede kvalifikasjoner:</p><ul><li>Førerkort klasse B og egen bil</li></ul>",
+    "<p>Du trenger ikke å ha førerkort, men det er selvfølgelig et pluss</p>",
+    "<p>Har førerkort (ikke et krav, men en fordel)</p>",
+    "<p>Førerkort på bil er en stor fordel for stillingene.</p>",
+    "<p>Det er fint om du har</p><ul><li>Erfaring med renhold</li><li>Førerkort klasse B</li></ul>",
+    "<p>Førerkort klasse B er en forutsetning for flere av stillingene.</p>",
+    "<p>Flere av stillingene forutsetter førerkort klasse B.</p>",
+    "<p>For å arbeide i hjemmetjenesten må du ha førerkort for bil.</p>",
+])
+def test_optional_driving_licence_is_not_a_requirement(body):
+    assert hard_requirement(_ad(body)) is None
+
+
+@pytest.mark.parametrize("body", [
+    "<p>Søkere må være minimum 20 år.</p>",
+    "<p>Du må være over 25 år.</p>",
+    "<p>Du bør være en mann mellom 20 og 35 år.</p>",
+    "<p>Er i aldersgruppen 25 – 55</p>",
+    "<p>Krav: Erfaring med kunder, 20 år +</p>",
+    "<p>Ønskede kvalifikasjoner: Minimum 25 år.</p>",
+    "<p>Grunnet stillingens art oppfordres søkere til over 23 år til å søke</p>",
+])
+def test_age_limit_of_20_or_more_is_a_hard_requirement(body):
+    assert hard_requirement(_ad(body)) == "alder"
+
+
+@pytest.mark.parametrize("body", [
+    "<p>Du må ha erfaring med epilepsi fra tidligere.</p>",
+    "<p>Må ha erfaring som matvert eller kantine/ kjøkkenarbeid.</p>",
+    "<p>Krav til kompetanse: Erfaring - min 2 år</p>",
+    "<p>Du må ha journalistisk erfaring og kunnskap om sport.</p>",
+    "<p>Vi legger vekt på redaksjonell erfaring.</p>",
+    "<p>Vi ser etter personer med erfaring fra servitør yrket</p>",
+    "<p>Har salgserfaring fra tilsvarende bransje, gjerne varehandel</p>",
+])
+def test_required_experience_is_a_hard_requirement(body):
+    assert hard_requirement(_ad(body)) == "erfaring"
+
+
+def test_ordinary_entry_job_has_no_hard_requirement():
+    body = ("<p>Erfaring er en fordel, men ikke et krav. Du må ha fylt 18 år. "
+            "Vi gir deg opplæring. Jeg er en 25 år gammel kvinne.</p>")
+    assert hard_requirement(_ad(body)) is None
+
+
+def test_age_twenty_is_read_as_age_not_years_of_experience():
+    ad = _ad("<p>Du må være minimum 20år\n erfaring fra restaurant er en fordel.</p>", "Servitør")
+    assert hard_requirement(ad) == "alder"
+
+
+def test_hard_requirement_removes_part_time_youth_job():
+    assert not is_youth_fit(_ad("<p>Søkere må være minimum 20 år.</p>", "Servitør"))

@@ -1,6 +1,8 @@
 """Keep the set of live ads and turn them into the jobs.json the site reads."""
+import json
 import re
 from datetime import date
+from pathlib import Path
 
 from ungjobb.classify import is_youth_fit, job_type, plain_text
 from ungjobb.names import category, short_title
@@ -145,7 +147,12 @@ def _expired(ad, today):
     return False
 
 
+# Ads a person read and rejected (needs experience, licence, education, age 20+ ...)
+# that the automatic rules can't reliably catch. uuid -> reason.
+EXCLUDED = json.loads((Path(__file__).parent / "excluded.json").read_text())
+
+
 def build_jobs(state, today):
-    jobs = [to_job(ad) for ad in state.values()
-            if is_youth_fit(ad) and not _expired(ad, today)]
+    jobs = [to_job(ad) for uuid, ad in state.items()
+            if uuid not in EXCLUDED and is_youth_fit(ad) and not _expired(ad, today)]
     return sorted(jobs, key=lambda j: j["published"], reverse=True)

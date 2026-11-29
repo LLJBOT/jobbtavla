@@ -6,6 +6,7 @@ It compares the freshly built site/data/*.json with what is live now and exits 1
 the new list looks broken. The live site then simply keeps yesterday's list.
 """
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -32,13 +33,14 @@ def fetch_failure_too_high(failed, wanted):
     return wanted > 0 and failed / wanted > MAX_FAILED_SHARE
 
 
-def safe_to_publish(new, live):
-    """new/live: {"jobs": n, "students": n}. live is None when the site has no data yet."""
+def safe_to_publish(new, live, allow_drop=False):
+    """new/live: {"jobs": n, "students": n}. live is None when the site has no data yet.
+    allow_drop skips the comparison with the live site (for a deliberate cleanup, started by hand)."""
     if new["jobs"] < MIN_JOBS:
         return False, f"only {new['jobs']} jobs"
     if new["students"] < MIN_STUDENTS:
         return False, f"only {new['students']} students"
-    if live:
+    if live and not allow_drop:
         if new["jobs"] < live["jobs"] * KEEP_JOBS:
             return False, f"jobs fell from {live['jobs']} to {new['jobs']}"
         if new["students"] < live["students"] * KEEP_STUDENTS:
@@ -59,7 +61,8 @@ def main(live_base):
     except Exception as e:
         print("could not read the live site, using the absolute floor only:", e)
         live = None
-    ok, why = safe_to_publish(new, live)
+    allow = os.environ.get("ALLOW_DROP") == "true"
+    ok, why = safe_to_publish(new, live, allow_drop=allow)
     print(f"new {new}, live {live}: {why}")
     return 0 if ok else 1
 

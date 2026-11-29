@@ -181,3 +181,17 @@ def test_patient_age_is_not_under18_flag():
 def test_percent_handles_decimals_and_ranges(text, expected):
     ad = dict(ADS["butikk20"], title="Medarbeider", description=f"<p>{text}</p>")
     assert to_job(ad)["details"]["percent"] == expected
+
+
+def test_hand_checked_exclusions_are_never_published(monkeypatch):
+    from ungjobb import store
+    state = apply_events({}, [ev("butikk20", expires="2027-12-18T00:00:00+01:00")])
+    uuid = next(iter(state))
+    assert len(build_jobs(state, TODAY)) == 1
+    monkeypatch.setattr(store, "EXCLUDED", {uuid: "krever erfaring fra bransjen"})
+    assert build_jobs(state, TODAY) == []
+
+
+def test_exclusion_file_lists_a_reason_for_every_ad():
+    from ungjobb.store import EXCLUDED
+    assert EXCLUDED and all(len(k) == 36 and v.strip() for k, v in EXCLUDED.items())

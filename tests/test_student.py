@@ -104,3 +104,14 @@ def test_build_students_drops_expired_and_sorts_newest_first():
     }
     jobs = build_students(state, date(2026, 11, 29))
     assert [j["id"] for j in jobs] == ["y", "x"]
+
+
+def test_student_job_requiring_driving_licence_is_dropped():
+    ad = {"title": "Studentstilling sykepleier",
+          "description": "<p>Kvalifikasjoner</p><ul><li>Sykepleierstudent</li><li>Må ha sertifikat kl B</li></ul>"}
+    assert not is_student_job(ad)
+
+
+def test_student_job_without_hard_requirements_stays():
+    ad = {"title": "Sommerstudent 2027", "description": "<p>Førerkort er en fordel.</p>"}
+    assert is_student_job(ad)

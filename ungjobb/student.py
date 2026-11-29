@@ -1,6 +1,7 @@
 """Internships, trainee programmes and student jobs from NAV, for the Student tab."""
 import re
 
+from ungjobb.classify import hard_requirement
 from ungjobb.names import short_title
 from ungjobb.store import to_job
 
@@ -34,7 +35,7 @@ def title_looks_student(title):
 
 
 def is_student_job(ad):
-    return title_looks_student(ad.get("title"))
+    return title_looks_student(ad.get("title")) and not hard_requirement(ad)
 
 
 def student_kind(ad):
@@ -75,6 +76,7 @@ def plan_student_events(latest, fetched):
 
 
 def build_students(state, today):
-    from ungjobb.store import _expired
-    jobs = [to_student(ad) for ad in state.values() if is_student_job(ad) and not _expired(ad, today)]
+    from ungjobb import store
+    jobs = [to_student(ad) for uuid, ad in state.items()
+            if uuid not in store.EXCLUDED and is_student_job(ad) and not store._expired(ad, today)]
     return sorted(jobs, key=lambda j: j["published"], reverse=True)
