@@ -46,3 +46,12 @@ NAV sample: 85 unique Oslo ads in ~2 days, ~10 youth-fit, zero mentioning ages 1
 - English mode: "English" switch translates the whole UI. Each job carries `lang` ("en"/"no", detected from the ad text).
   English mode defaults to English-language ads, with a toggle to also show Norwegian ads, because English youth ads are few (~4 in Oslo).
 - Later (separate design): student tab with internships from NAV + hand-researched company programmes.
+
+## v3: Student tab (approved 2026-11-29)
+- Tabs "Ungdom" / "Student" on the header sheet.
+- Student board: NAV ads anywhere in Norway whose title marks them as internship, trainee/graduate or student job
+  (ungjobb/student.py), with kind and field (business, IT, teknikk, helse, annet) and a city picker incl. "Hele Norge".
+  Pre-filtered on the feed title so the national scan stays cheap; senior roles and "intern-kontroll/-asjonal" noise excluded.
+- Directory sheet (site/data/programs.json): 15 recurring internship programmes, each with application window,
+  who can apply and a verified source. Only a round confirmed open gets a deadline date; others say "usually …".
+  Review yearly (August).
