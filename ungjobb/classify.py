@@ -89,7 +89,9 @@ AGE = re.compile(r"(minimum|minst|over|fylt)\s+2\d\s*år|\b2\d\s*år\s*\+|mellom
 EXPERIENCE = re.compile(
     r"må\s+ha\s+(\w+\s+){0,2}(erfaring|praksis)|krever\s+erfaring|erfaring\W+min(imum|st)?\.?\s*\d+\s*år"
     r"|journalistisk\s+erfaring|redaksjonell\s+erfaring|personer\s+med\s+erfaring\s+fra"
-    r"|salgserfaring\s+fra\s+tilsvarende", re.I)
+    r"|salgserfaring\s+fra\s+tilsvarende"
+    # A bare list item "Erfaring med brukergruppen" (care homes, Dec 2026); "vektlegges"/questions stay.
+    r"|^\W*erfaring\w*\s+(med|fra)\s+brukergruppen\W*$", re.I)
 OPTIONAL_HEADING = re.compile(r"(fint|kjekt|flott)\s+om\s+du\s+har|ønsked\w*\s+(kvalifikasjon|kompetanse)\w*|ønsket\s+kompetanse|det\s+er\s+en\s+fordel", re.I)
 
 

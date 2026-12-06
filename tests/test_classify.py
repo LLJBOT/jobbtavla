@@ -240,6 +240,25 @@ def test_required_experience_is_a_hard_requirement(body):
     assert hard_requirement(_ad(body)) == "erfaring"
 
 
+@pytest.mark.parametrize("body", [
+    "<p>Hva vi ser etter</p><ul><li>Erfaring med brukergruppen</li><li>Kunnskap om HOL kap. 9</li></ul>",
+    "<ul><li>Erfaring med brukergruppen.</li></ul>",
+    "<p>· Erfaringskompetanse med brukergruppen</p>",
+])
+def test_bare_experience_with_user_group_is_a_hard_requirement(body):
+    assert hard_requirement(_ad(body)) == "erfaring"
+
+
+@pytest.mark.parametrize("body", [
+    "<p>Det er ikke krav om erfaring med brukergruppen, men det er en fordel</p>",
+    "<p>Erfaring fra brukergruppen er ønskelig</p>",
+    "<p>Erfaring med brukergruppen vektlegges</p>",
+    "<p>Har du erfaring fra brukergruppen og ønsker et meningsfullt oppdrag?</p>",
+])
+def test_soft_experience_with_user_group_is_not_a_requirement(body):
+    assert hard_requirement(_ad(body)) is None
+
+
 def test_ordinary_entry_job_has_no_hard_requirement():
     body = ("<p>Erfaring er en fordel, men ikke et krav. Du må ha fylt 18 år. "
             "Vi gir deg opplæring. Jeg er en 25 år gammel kvinne.</p>")
